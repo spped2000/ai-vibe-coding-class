@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ดาวคณะไหนใช่เรา</title>
+<style>
+/* หน้าตาแบบอวกาศ คณะ 1 กลุ่มคือดาว 1 ดวง ยิ่งตอบตรง ดาวยิ่งโต */
+:root { --main: #7B5CFF; --second: #FF8AC4; --onMain: #FFFFFF; --onSecond: #1A1033;
+  --sky1: #DCE6FF; --sky2: #FBE4F3; --ink: #1D1747; --soft: #514A7E; --box: rgba(255,255,255,.84); --edge: #BFB6EE; --star: rgba(123,92,255,.35); }
+body.dark { --sky1: #0A0823; --sky2: #2A1458; --ink: #F5F2FF; --soft: #C9C1EE; --box: rgba(32,24,82,.82); --edge: #5A4DA6; --star: rgba(255,255,255,.75); }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; color: var(--ink);
+  background: radial-gradient(2px 2px at 40px 60px, var(--star), transparent), radial-gradient(2px 2px at 160px 130px, var(--star), transparent),
+    radial-gradient(3px 3px at 110px 200px, var(--star), transparent), linear-gradient(160deg, var(--sky1), var(--sky2));
+  background-size: 210px 230px, 260px 210px, 330px 290px, auto; background-attachment: fixed;
+  font: 18px/1.6 Kanit, Anuphan, "Leelawadee UI", "Noto Sans Thai", Thonburi, Tahoma, sans-serif; }
+button { font: inherit; font-weight: 600; color: var(--ink); background: var(--box); border: 2px solid var(--edge); border-radius: 22px; min-height: 50px; padding: 8px 22px; cursor: pointer; transition: transform .15s, border-color .15s; }
+@media (hover: hover) { button:hover { border-color: var(--second); transform: scale(1.02); } }
+button:focus-visible { outline: 4px solid var(--second); outline-offset: 3px; }
+.go { background: var(--main); border-color: var(--main); color: var(--onMain); font-size: 23px; min-height: 66px; padding: 8px 40px; border-radius: 40px; }
+.top { display: flex; gap: 10px; align-items: center; padding: 14px 20px; }
+.top b { flex: 1; font-size: 19px; } .top button { min-height: 44px; font-size: 16px; padding: 4px 16px; }
+main { flex: 1; width: min(980px, 100%); margin: 0 auto; padding: 4px 18px 20px; display: grid; gap: 20px; align-content: center; justify-items: center; text-align: center; }
+footer { text-align: center; padding: 12px; color: var(--soft); font-size: 15px; }
+h1 { font-size: clamp(42px, 9.4vw, 84px); line-height: 1.3; font-weight: 700; }
+h2 { font-size: clamp(25px, 5vw, 40px); line-height: 1.45; font-weight: 700; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+/* ดาว: --c คือสี --s คือขนาด */
+.planet { position: relative; width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle at 32% 28%, #FFFFFF 0 4%, var(--c) 34%, color-mix(in srgb, var(--c) 45%, #12082E) 100%); box-shadow: 0 0 calc(var(--s) * .35) var(--c); transition: width .5s, height .5s; flex: none; }
+.ring::after { content: ""; position: absolute; inset: 34% -34%; border: calc(var(--s) * .05) solid var(--second); border-radius: 50%; transform: rotate(-18deg); clip-path: polygon(0 45%, 100% 45%, 100% 100%, 0 100%); }
+.orbit { display: flex; justify-content: center; align-items: center; gap: clamp(8px, 2vw, 22px); height: 96px; width: 100%; }
+.float { animation: float 3.4s ease-in-out infinite alternate; }
+@keyframes float { to { transform: translateY(-12px); } }
+.steps { display: flex; gap: 7px; width: min(420px, 100%); } .steps i { flex: 1; height: 9px; border-radius: 9px; background: var(--edge); } .steps .full { background: var(--second); }
+.answers { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; animation: come .35s backwards; }
+.answers button { min-height: 86px; font-size: 20px; padding: 12px 18px; }
+@keyframes come { from { opacity: 0; transform: translateY(24px); } }
+.result { display: grid; grid-template-columns: 250px 1fr; gap: 34px; align-items: center; text-align: left; width: 100%; }
+.result .planet { margin: 20px auto; }
+.box { background: var(--box); border: 2px solid var(--edge); border-radius: 22px; padding: 14px 22px; text-align: left; }
+.near { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; } .near .box { display: flex; gap: 16px; align-items: center; }
+.small { font-size: 16px; color: var(--soft); }
+@media (max-width: 700px) { .answers, .near { grid-template-columns: 1fr; gap: 10px; } .answers button { min-height: 64px; font-size: 18px; } .result { grid-template-columns: 1fr; gap: 6px; text-align: center; } }
+@media (max-width: 480px) { .top b { font-size: 16px; line-height: 1.35; } .orbit { gap: 7px; height: 70px; } .orbit .planet { zoom: .62; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top"><b id="name"></b><button id="sound"></button><button id="dark"></button></header>
+<main id="app"></main>
+<footer id="foot"></footer>
+
+<script>
+/*CONFIG-START*/const CONFIG = {
+  "ชื่อแอป": "ดาวคณะไหนใช่เรา",
+  "ผู้สร้าง": "ชื่อผู้สร้าง",
+  "สีหลัก": "#7B5CFF",
+  "สีรอง": "#FF8AC4",
+  "คำโปรย": "ตอบ 8 ข้อแบบไม่ต้องคิดนาน แล้วดูว่าดาวดวงไหนโตที่สุด",
+  "ปุ่มเริ่ม": "ออกเดินทาง",
+  "คำเตือน": "ผลนี้เป็นแค่จุดเริ่มต้นสนุก ๆ ไม่ใช่คำตัดสิน ลองคุยกับครูแนะแนวหรือรุ่นพี่ที่เรียนอยู่จริง",
+  "กลุ่มคณะ": [
+    "วิศวะ | วิศวกรรมและหุ่นยนต์ | ชอบรู้ว่าของทำงานอย่างไร แล้วลงมือสร้าง | ลองแกะหรือซ่อมของพังในบ้าน 1 ชิ้น",
+    "คอม | คอมพิวเตอร์และ AI | ชอบแก้ปัญหาทีละขั้น และสงสัยว่าข้อมูลบอกอะไร | ลองแก้แอปนี้ให้เป็นของตัวเอง",
+    "วิทย์ | วิทยาศาสตร์และวิจัย | ชอบถามว่าทำไม แล้วทดลองจนได้คำตอบ | ลองตั้งคำถาม 1 ข้อแล้วทดลองที่บ้าน",
+    "สุขภาพ | แพทย์ พยาบาล และสุขภาพ | ใส่ใจคนรอบตัว และสนใจร่างกายคน | ลองคุยกับคนที่ทำงานโรงพยาบาล 1 คน",
+    "ออกแบบ | สถาปัตย์และออกแบบ | คิดเป็นภาพ และทนเห็นของใช้ยากไม่ได้ | ลองวาดโปสเตอร์ใหม่ให้กิจกรรมที่โรงเรียน",
+    "ธุรกิจ | บริหารและธุรกิจ | ชอบวางแผน ชวนคน และดูว่าคุ้มไหม | ลองคิดของขาย 1 อย่าง พร้อมต้นทุน",
+    "ภาษา | ภาษาและการสื่อสาร | ชอบเล่าเรื่อง และเลือกคำให้คนเข้าใจ | ลองเขียนเรื่องสั้น 1 หน้าให้เพื่อนอ่าน",
+    "สังคม | กฎหมาย ครู และสังคม | สนใจความยุติธรรม และอยากให้ชุมชนดีขึ้น | ลองหาปัญหาใกล้ตัว 1 เรื่องแล้วฟังคนสองฝั่ง"
+  ],
+  "คำถาม": [
+    { "ถาม": "วันหยุดว่าง ๆ อยากทำอะไรที่สุด",
+      "ตอบ": ["ซ่อมหรือต่อของเล่นเอง = วิศวะ, ออกแบบ", "ดูสารคดีแล้วค้นต่อว่าจริงไหม = วิทย์, ภาษา", "ทำคลิปหรือเขียนเรื่องให้คนดู = ภาษา, ธุรกิจ", "ไปช่วยงานอาสา = สังคม, สุขภาพ"] },
+    { "ถาม": "งานกลุ่มครั้งหน้า อยากรับหน้าที่ไหน",
+      "ตอบ": ["หาโปรแกรมมาช่วยให้งานเร็วขึ้น = คอม, วิศวะ", "ทำสไลด์ให้สวยและอ่านง่าย = ออกแบบ, คอม", "แบ่งงานและคุมเวลา = ธุรกิจ, สังคม", "คอยดูว่าเพื่อนคนไหนเริ่มไม่ไหว = สุขภาพ, วิทย์"] },
+    { "ถาม": "เห็นหุ่นยนต์เสิร์ฟอาหาร คิดถึงอะไรก่อน",
+      "ตอบ": ["ข้างในมีมอเตอร์กี่ตัว = วิศวะ, คอม", "มันรู้ทางได้อย่างไร = คอม, วิทย์", "ร้านซื้อมาแล้วคุ้มไหม = ธุรกิจ, วิศวะ", "คนที่เคยทำงานนี้จะเป็นอย่างไร = สังคม, สุขภาพ"] },
+    { "ถาม": "ทำอะไรแล้วลืมดูเวลา",
+      "ตอบ": ["ทดลองในห้องแล็บ = วิทย์, สุขภาพ", "อ่านเรื่องร่างกายคน = สุขภาพ, วิทย์", "วาดรูป ถ่ายรูป จัดห้อง = ออกแบบ, ภาษา", "อ่านนิยายหรือเรียนภาษาใหม่ = ภาษา, สังคม"] },
+    { "ถาม": "ถ้าได้สร้างแอป 1 ตัว อยากสร้างแอปแบบไหน",
+      "ตอบ": ["คุมไฟและพัดลมในบ้าน = วิศวะ, ออกแบบ", "เตือนคุณตาคุณยายกินยา = สุขภาพ, คอม", "ขายของให้ร้านในโรงเรียน = ธุรกิจ, ออกแบบ", "แจ้งปัญหาในชุมชน = สังคม, ภาษา"] },
+    { "ถาม": "ปัญหาแบบไหนที่นั่งแก้ได้ทั้งวัน",
+      "ตอบ": ["โค้ดพัง หาว่าผิดบรรทัดไหน = คอม, วิศวะ", "ผลทดลองไม่ตรงกับที่คิด = วิทย์, วิศวะ", "โปสเตอร์ยังไม่สะดุดตา = ออกแบบ, ธุรกิจ", "คิดประโยคที่ทำให้คนหยุดอ่าน = ภาษา, ธุรกิจ"] },
+    { "ถาม": "อยากให้เพื่อนจำเราว่าเป็นคนแบบไหน",
+      "ตอบ": ["สร้างของที่ใช้ได้จริง = วิศวะ, ธุรกิจ", "อยู่ด้วยแล้วสบายใจขึ้น = สุขภาพ, สังคม", "เล่าเรื่องสนุก = ภาษา, ออกแบบ", "ทำให้กติกายุติธรรมกับทุกคน = สังคม, ภาษา"] },
+    { "ถาม": "ได้ไปดูงาน 1 ที่ เลือกที่ไหน",
+      "ตอบ": ["ห้องแล็บวิจัย = วิทย์, สุขภาพ", "บริษัทที่สร้าง AI = คอม, วิทย์", "สตูดิโอแอนิเมชัน = ออกแบบ, คอม", "ร้านเปิดใหม่ที่กำลังโต = ธุรกิจ, สังคม"] }
+  ]
+};/*CONFIG-END*/
+
+// ---------- ตัวช่วยเล็ก ๆ ----------
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");   // ให้ข้อความเป็นข้อความ ไม่กลายเป็นโค้ด
+const split = (line, mark) => line.split(mark).map(s => s.trim());
+const box = CONFIG["ชื่อแอป"] + "-";   // ชื่อช่องเก็บข้อมูลในเครื่อง
+const save = (key, value) => { try { localStorage.setItem(box + key, JSON.stringify(value)); } catch (e) {} };
+const load = (key, normal) => { try { return JSON.parse(localStorage.getItem(box + key)) ?? normal; } catch (e) { return normal; } };
+function textOn(hex) {   // เลือกตัวหนังสือสีเข้มหรือสีขาว ให้อ่านออกบนสีที่เราตั้ง
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  return r * 0.3 + g * 0.59 + b * 0.11 > 145 ? "#1A1033" : "#FFFFFF";
+}
+
+// ---------- ข้อมูล ----------
+const COLORS = ["#FF9F45", "#38C6F4", "#8BD450", "#FF6B81", "#FFD23F", "#2ED9B0", "#C58BFF", "#6C8CFF"];
+const groups = CONFIG["กลุ่มคณะ"].map(l => split(l, "|")).filter(g => g[0]).map((g, i) => ({ key: g[0], name: g[1] || g[0], fit: g[2] || "", tryIt: g[3] || "", color: COLORS[i % 8], point: 0 }));
+const questions = CONFIG["คำถาม"].filter(q => q["ถาม"] && q["ตอบ"].length);
+let at = 0, soundOn = false, audio = null;
+const planet = (g, size, more = "") => `<div class="planet ${more}" style="--c:${g.color};--s:${size}px"></div>`;
+
+// ---------- หน้าเริ่ม ----------
+function showStart() {
+  const last = load("last", "");
+  $("app").innerHTML = `<div class="orbit float">${groups.map((g, i) => planet(g, 30 + (i * 29) % 46, i % 3 === 1 ? "ring" : "")).join("")}</div>
+    <h1>${esc(CONFIG["ชื่อแอป"])}</h1><p style="font-size:20px">${esc(CONFIG["คำโปรย"])}</p>
+    <button class="go" id="start">${esc(CONFIG["ปุ่มเริ่ม"])}</button>${last ? `<p class="small">รอบที่แล้วได้ดาว: ${esc(last)}</p>` : ""}`;
+  $("start").onclick = () => { if (!questions.length || !groups.length) return; groups.forEach(g => { g.point = 0; g.last = -1; }); at = 0; showQuestion(); beep(440); };
+}
+
+// ---------- คำถามทีละข้อ ----------
+function showQuestion() {
+  const q = questions[at];
+  $("app").innerHTML = `<div class="steps">${questions.map((_, i) => `<i class="${i <= at ? "full" : ""}"></i>`).join("")}</div><p class="small">ข้อ ${at + 1} จาก ${questions.length}</p>
+    <h2>${esc(q["ถาม"])}</h2>
+    <div class="answers">${q["ตอบ"].map((a, i) => `<button data-i="${i}">${esc(split(a, "=")[0])}</button>`).join("")}</div>
+    <div class="orbit" aria-hidden="true">${groups.map(g => planet(g, 14 + g.point * 7)).join("")}</div>`;
+  document.querySelectorAll("[data-i]").forEach(b => b.onclick = () => answer(q["ตอบ"][b.dataset.i]));
+}
+function answer(line) {   // คำตอบ 1 ข้อ ให้ดาวดวงแรก 2 แต้ม ดวงที่สอง 1 แต้ม
+  split(split(line, "=")[1] || "", ",").forEach((key, i) => { const g = groups.find(x => x.key === key); if (g) { g.point += i ? 1 : 2; g.last = at; } });
+  beep(440 + at * 55);
+  ++at < questions.length ? showQuestion() : showEnd();
+}
+
+// ---------- หน้าผล ----------
+function showEnd() {
+  const [first, ...rest] = [...groups].sort((a, b) => b.point - a.point || b.last - a.last);   // แต้มเท่ากัน ให้ดวงที่เพิ่งโตล่าสุดนำ
+  save("last", first.name);
+  $("app").innerHTML = `<div class="result">${planet(first, 190, "ring float")}<div><p class="small">ดาวที่โตที่สุดของเรา</p><h1 style="font-size:clamp(34px,6vw,58px)">${esc(first.name)}</h1>
+      <p style="font-size:20px">${esc(first.fit)}</p><p class="box" style="margin-top:12px"><b>ลองทำสัปดาห์นี้:</b> ${esc(first.tryIt)}</p></div></div>
+    <div class="near">${rest.slice(0, 2).map(g => `<div class="box">${planet(g, 26 + g.point * 4)}<div><b>${esc(g.name)}</b><br><span class="small">${g.point === first.point ? "แต้มเท่ากับดวงแรก ลองดูด้วยนะ" : esc(g.fit)}</span></div></div>`).join("")}</div>
+    <p class="box">${esc(CONFIG["คำเตือน"])}</p>
+    <div class="row"><button class="go" id="again">ลองอีกครั้ง</button></div>`;
+  $("again").onclick = showStart; scrollTo(0, 0); beep(523); setTimeout(beep, 150, 784);
+}
+
+// ---------- เสียงและโหมดมืด ----------
+function beep(tone) {
+  if (!soundOn) return;
+  audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.frequency.value = tone; g.gain.setValueAtTime(0.15, audio.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.3);
+  o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + 0.3);
+}
+function showSound() { $("sound").textContent = soundOn ? "เสียง: เปิด" : "เสียง: ปิด"; }
+function setDark(on) { document.body.classList.toggle("dark", on); $("dark").textContent = on ? "โหมดสว่าง" : "โหมดมืด"; save("dark", on); }
+$("sound").onclick = () => { soundOn = !soundOn; showSound(); beep(523); };
+$("dark").onclick = () => setDark(!document.body.classList.contains("dark"));
+
+// ---------- เปิดแอป ----------
+document.title = $("name").textContent = CONFIG["ชื่อแอป"];
+$("foot").textContent = "สร้างด้วย AI ช่วย: " + CONFIG["ผู้สร้าง"];
+const css = document.documentElement.style;
+css.setProperty("--main", CONFIG["สีหลัก"]); css.setProperty("--onMain", textOn(CONFIG["สีหลัก"]));
+css.setProperty("--second", CONFIG["สีรอง"]); css.setProperty("--onSecond", textOn(CONFIG["สีรอง"]));
+setDark(load("dark", true)); showSound(); showStart();
+</script>
+</body>
+</html>

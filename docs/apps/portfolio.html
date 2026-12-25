@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แฟ้มผลงานของฉัน</title>
+<style>
+/* หน้าตาแบบโปสเตอร์นิทรรศการ ตัวใหญ่ สีเต็มแผ่น สีมาจาก CONFIG */
+:root { --main: #FF5A36; --second: #0E7C7B; --onMain: #1B1420; --onSecond: #FFFFFF;
+  --page: #FFF6EE; --ink: #1B1420; --soft: #5F5360; --sheet: #FFFFFF; --edge: #EBD9CB; }
+body.dark { --page: #1A1620; --ink: #FFF4EC; --soft: #CDBFC6; --sheet: #28222F; --edge: #453B4D; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--page); color: var(--ink);
+  font: 18px/1.65 Anuphan, "Leelawadee UI", "Noto Sans Thai", Thonburi, Tahoma, sans-serif; }
+button { font: inherit; font-weight: 700; color: var(--ink); background: var(--sheet); border: 2px solid var(--ink); border-radius: 0; min-height: 48px; padding: 6px 20px; cursor: pointer; }
+@media (hover: hover) { button:hover { background: var(--ink); color: var(--page); } }
+button:focus-visible { outline: 4px solid var(--second); outline-offset: 3px; }
+.go { background: var(--ink); color: var(--page); font-size: 21px; min-height: 60px; padding: 8px 30px; }
+.top { display: flex; gap: 10px; align-items: center; padding: 12px clamp(16px, 4vw, 48px); }
+.top b { flex: 1; font-size: 18px; } .top button { min-height: 44px; font-size: 16px; padding: 4px 14px; }
+main { flex: 1; } footer { padding: 16px; text-align: center; color: var(--soft); font-size: 15px; }
+.wrap { width: min(1120px, 100%); margin: 0 auto; padding: 26px clamp(16px, 4vw, 48px); }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+/* หน้าปก */
+.cover { background: var(--main); color: var(--onMain); display: grid; grid-template-columns: 1.15fr 1fr; min-height: calc(100vh - 134px); overflow: hidden; }
+.cover > div { padding: clamp(22px, 5vw, 64px); align-self: center; display: grid; gap: 18px; justify-items: start; }
+.cover h1 { font-size: clamp(46px, 8.4vw, 104px); line-height: 1.22; font-weight: 800; overflow-wrap: anywhere; }
+.cover p { font-size: clamp(19px, 2.2vw, 25px); max-width: 24em; }
+.cover svg { width: 100%; height: 100%; min-height: 220px; display: block; }
+.tag { background: var(--second); color: var(--onSecond); padding: 3px 14px; font-weight: 700; font-size: 16px; }
+/* ผลงาน ทักษะ เป้าหมาย */
+h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.4; font-weight: 800; margin: 6px 0 12px; }
+.works { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 20px; margin-top: 16px; }
+.work { background: var(--sheet); border: 2px solid var(--edge); display: flex; flex-direction: column; animation: up .45s calc(var(--i) * 80ms) backwards; }
+.work svg { width: 100%; height: 170px; display: block; } .work div { padding: 14px 18px 18px; display: grid; gap: 6px; }
+.work h3 { font-size: 21px; line-height: 1.4; } .work p { color: var(--soft); font-size: 17px; } .work em { font-style: normal; font-weight: 700; color: var(--ink); }
+@keyframes up { from { transform: translateY(30px); opacity: 0; } }
+.on { background: var(--second); border-color: var(--second); color: var(--onSecond); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 20px; }
+.skill { margin: 12px 0; } .skill i { display: inline-block; width: 15%; height: 14px; margin: 4px 3% 0 0; background: var(--edge); } .skill .full { background: var(--main); }
+.two li { margin: 6px 0; }
+/* โหมดนำเสนอ */
+.show { display: grid; grid-template-columns: 1fr 1.1fr; gap: 30px; align-items: center; min-height: 62vh; }
+.show svg { width: 100%; height: min(54vh, 430px); } .show h2 { font-size: clamp(32px, 5vw, 58px); } .show p { font-size: 21px; margin-bottom: 10px; }
+.line { height: 10px; background: var(--edge); } .line i { display: block; height: 100%; background: var(--main); transition: width .3s; }
+.end { text-align: center; display: grid; gap: 16px; justify-items: center; align-content: center; min-height: 66vh; } .end .row { justify-content: center; } .end strong { font-size: clamp(64px, 14vw, 120px); line-height: 1.1; }
+@media (max-width: 760px) { .cover, .two, .show { grid-template-columns: 1fr; } .cover { min-height: 0; } .cover svg { height: 230px; order: -1; } .show { min-height: 0; } .show svg { height: 210px; } }
+@media (max-width: 480px) { .top b { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top"><b id="name"></b><button id="sound"></button><button id="dark"></button></header>
+<main id="app"></main>
+<footer id="foot"></footer>
+
+<script>
+/*CONFIG-START*/const CONFIG = {
+  "ชื่อแอป": "แฟ้มผลงานของฉัน",
+  "ผู้สร้าง": "ชื่อผู้สร้าง",
+  "สีหลัก": "#FF5A36",
+  "สีรอง": "#0E7C7B",
+  "ชื่อที่ใช้โชว์": "นักทดลอง ม.5",
+  "คำโปรย": "ชอบสร้างของที่เพื่อนได้ใช้จริง",
+  "แนะนำตัว": "สนใจวิทยาศาสตร์กับการออกแบบ เวลาเจอปัญหาจะลองทำของง่าย ๆ ก่อน แล้วค่อยแก้ให้ดีขึ้น",
+  "ป้ายเตือน": "ข้อมูลตัวอย่าง เปลี่ยนเป็นผลงานจริงของเรา",
+  "ปุ่มเริ่ม": "เปิดแฟ้ม",
+  "เวลานำเสนอ (นาที)": 2,
+  "ผลงาน": [
+    "ที่เตือนรดน้ำต้นไม้ | วิทยาศาสตร์ | ต่อเซนเซอร์วัดความชื้นในดิน ให้ไฟติดเมื่อดินแห้ง | ต้องทดลองซ้ำหลายรอบกว่าค่าจะนิ่ง",
+    "โปสเตอร์ลดขยะในโรงอาหาร | ออกแบบ | ทำโปสเตอร์ 3 แบบ แล้วให้เพื่อนเลือกแบบที่อ่านเข้าใจที่สุด | แบบที่เราชอบ ไม่ใช่แบบที่คนอ่านเข้าใจ",
+    "เกมทายคำศัพท์ | โปรแกรม | ใช้ AI ช่วยเขียนโค้ด แล้วลองเล่นและสั่งแก้เองทีละรอบ | บอก AI ให้ชัด งานจะออกมาตรงกว่า",
+    "ค่ายสอนน้องทำการทดลอง | กิจกรรม | ดูแลฐานภูเขาไฟจำลอง คิดคำถามให้น้องลองเดาผลก่อน | อธิบายให้ง่าย ยากกว่าทำเอง"
+  ],
+  "ทักษะ (เต็ม 5)": [
+    "ตั้งคำถามและทดลอง = 4",
+    "ออกแบบสื่อ = 3",
+    "เขียนโค้ดกับ AI = 3",
+    "พูดหน้าห้อง = 2"
+  ],
+  "สิ่งที่กำลังจะทำต่อ": [
+    "ทำที่รดน้ำให้เปิดน้ำเองได้",
+    "ฝึกเล่าผลงานให้จบใน 2 นาที",
+    "ลองเรียนเขียน Python"
+  ]
+};/*CONFIG-END*/
+// อย่าใส่เบอร์โทร ที่อยู่ เลขบัตร รหัสนักเรียน หรือรูปคนอื่นที่ยังไม่ได้ขอ
+
+// ---------- ตัวช่วยเล็ก ๆ ----------
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");   // ให้ข้อความเป็นข้อความ ไม่กลายเป็นโค้ด
+const split = (line, mark) => line.split(mark).map(s => s.trim());
+const box = CONFIG["ชื่อแอป"] + "-";   // ชื่อช่องเก็บข้อมูลในเครื่อง
+const save = (key, value) => { try { localStorage.setItem(box + key, JSON.stringify(value)); } catch (e) {} };
+const load = (key, normal) => { try { return JSON.parse(localStorage.getItem(box + key)) ?? normal; } catch (e) { return normal; } };
+const clock = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+function textOn(hex) {   // เลือกตัวหนังสือสีเข้มหรือสีขาว ให้อ่านออกบนสีที่เราตั้ง
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  return r * 0.3 + g * 0.59 + b * 0.11 > 128 ? "#1B1420" : "#FFFFFF";
+}
+
+// ---------- ข้อมูล ----------
+const works = CONFIG["ผลงาน"].map(l => split(l, "|")).filter(w => w[0]).map(w => ({ title: w[0], type: w[1] || "ผลงาน", did: w[2] || "", learned: w[3] || "" }));
+const types = ["ทั้งหมด", ...new Set(works.map(w => w.type))];
+const target = (Number(CONFIG["เวลานำเสนอ (นาที)"]) || 2) * 60;
+let filter = "ทั้งหมด", at = 0, began = 0, ticking = null, soundOn = false, audio = null;
+
+// ---------- วาดภาพประกอบจากรูปทรงง่าย ๆ ผลงานแต่ละชิ้นได้ลายไม่เหมือนกัน ----------
+function art(n) {
+  const a = "var(--main)", b = "var(--second)", c = "#FFC94A", d = "#1B1420";
+  const shapes = [
+    `<rect width="400" height="300" fill="${b}"/><circle cx="290" cy="90" r="120" fill="${c}"/><path d="M40 300 V150 a70 70 0 0 1 140 0 V300Z" fill="${a}"/><path d="M110 300 V120" stroke="${d}" stroke-width="12"/><path d="M110 210 Q30 210 34 130 Q110 130 110 210Z M110 170 Q190 170 186 90 Q110 90 110 170Z" fill="${d}"/><path d="M290 200 q-26 40 0 54 q26 -14 0 -54Z M340 170 q-20 32 0 44 q20 -12 0 -44Z" fill="#FFFFFF"/>`,
+    `<rect width="400" height="300" fill="${c}"/><rect x="50" y="50" width="130" height="200" fill="${a}"/><circle cx="250" cy="150" r="100" fill="${b}"/><path d="M250 50 a100 100 0 0 1 0 200Z" fill="${d}"/><path d="M75 90 H155 M75 125 H155 M75 160 H125" stroke="#FFFFFF" stroke-width="12"/>`,
+    `<rect width="400" height="300" fill="${a}"/><path d="M0 300 L140 70 L280 300Z" fill="${d}"/><path d="M160 300 L290 120 L400 300Z" fill="${b}"/><circle cx="320" cy="66" r="36" fill="${c}"/><path d="M120 190 L96 214 L120 238 M168 190 L192 214 L168 238" stroke="${c}" stroke-width="12" fill="none"/>`,
+    `<rect width="400" height="300" fill="${d}"/><path d="M0 150 a100 100 0 0 1 200 0Z" fill="${a}"/><path d="M200 150 a100 100 0 0 0 200 0Z" fill="${c}"/><path d="M0 300 a100 100 0 0 1 200 0Z" fill="${b}"/><circle cx="300" cy="80" r="42" fill="${a}"/><rect x="250" y="262" width="110" height="16" fill="#FFFFFF"/>`];
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${shapes[n % shapes.length]}</svg>`;
+}
+
+// ---------- หน้าปก ----------
+function showCover() {
+  clearInterval(ticking);
+  $("app").innerHTML = `<section class="cover"><div>${CONFIG["ป้ายเตือน"] ? `<span class="tag">${esc(CONFIG["ป้ายเตือน"])}</span>` : ""}
+    <h1>${esc(CONFIG["ชื่อที่ใช้โชว์"])}</h1><p>${esc(CONFIG["คำโปรย"])}</p><button class="go" id="open">${esc(CONFIG["ปุ่มเริ่ม"])}</button></div>${art(works.length)}</section>`;
+  $("open").onclick = () => { showWorks(); beep(440); };
+}
+
+// ---------- หน้ารวมผลงาน กดเลือกประเภทได้ ----------
+function showWorks() {
+  clearInterval(ticking);
+  const shown = works.map((w, i) => ({ ...w, i })).filter(w => filter === "ทั้งหมด" || w.type === filter), last = load("last", null);
+  $("app").innerHTML = `<div class="wrap"><p style="font-size:21px;max-width:38em">${esc(CONFIG["แนะนำตัว"])}</p>
+    <div class="row" style="margin-top:18px"><button class="go" id="present">ซ้อมนำเสนอ</button><span>${last ? "รอบล่าสุดใช้เวลา " + clock(last) : "จับเวลาให้ เป้าหมาย " + clock(target)}</span></div>
+    <h2 style="margin-top:26px">ผลงาน</h2><div class="row">${types.map(t => `<button data-type="${esc(t)}" class="${t === filter ? "on" : ""}">${esc(t)}</button>`).join("")}</div>
+    <div class="works">${shown.map((w, n) => `<article class="work" style="--i:${n}">${art(w.i)}<div><h3>${esc(w.title)}</h3><p>${esc(w.did)}</p><p><em>ได้เรียนรู้:</em> ${esc(w.learned)}</p></div></article>`).join("")}</div>
+    <div class="two"><section><h2>ทักษะ</h2>${CONFIG["ทักษะ (เต็ม 5)"].map(l => split(l, "=")).map(([name, n]) => `<div class="skill"><b>${esc(name)}</b><br>${[1, 2, 3, 4, 5].map(k => `<i class="${k <= n ? "full" : ""}"></i>`).join("")}</div>`).join("")}</section>
+    <section><h2>กำลังจะทำต่อ</h2><ul>${CONFIG["สิ่งที่กำลังจะทำต่อ"].map(t => `<li>${esc(t)}</li>`).join("")}</ul></section></div></div>`;
+  document.querySelectorAll("[data-type]").forEach(b => b.onclick = () => { filter = b.dataset.type; const y = scrollY; showWorks(); scrollTo(0, y); beep(520); });
+  $("present").onclick = startShow;
+}
+
+// ---------- โหมดนำเสนอ ทีละผลงาน พร้อมจับเวลา ----------
+function startShow() { if (!works.length) return; at = 0; began = Date.now(); showOne(); clearInterval(ticking); ticking = setInterval(tick, 500); }
+const used = () => (Date.now() - began) / 1000;
+function tick() { if ($("clock")) $("clock").textContent = "เวลา " + clock(used()) + " จาก " + clock(target); }
+function showOne() {
+  const w = works[at], isLast = at === works.length - 1;
+  $("app").innerHTML = `<div class="wrap"><div class="line"><i style="width:${(at + 1) / works.length * 100}%"></i></div>
+    <div class="show">${art(at)}<div><span class="tag">${esc(w.type)}</span><h2>${esc(w.title)}</h2><p>${esc(w.did)}</p><p><b>ได้เรียนรู้:</b> ${esc(w.learned)}</p></div></div>
+    <div class="row"><button class="go" id="next">${isLast ? "จบการนำเสนอ" : "ชิ้นต่อไป"}</button>${at ? `<button id="prev">ย้อนกลับ</button>` : ""}<span id="clock" style="margin-left:auto"></span></div></div>`;
+  $("next").onclick = () => { beep(440 + at * 60); if (isLast) showEnd(); else { at++; showOne(); } };
+  if (at) $("prev").onclick = () => { at--; showOne(); };
+  tick(); scrollTo(0, 0);
+}
+
+// ---------- หน้าจบ ----------
+function showEnd() {
+  clearInterval(ticking);
+  const time = used(), rounds = load("rounds", 0) + 1; save("last", time); save("rounds", rounds);
+  const say = time > target + 15 ? "เกินเวลาไปนิด ลองตัดประโยคที่ไม่จำเป็นออก" : time < target / 2 ? "จบไวมาก ลองเล่าเพิ่มว่าเราทำส่วนไหนเอง" : "จังหวะกำลังดี";
+  $("app").innerHTML = `<div class="wrap end"><h2>ขอบคุณที่ดูจนจบ</h2><strong>${clock(time)}</strong><p>${say}<br>ซ้อมมาแล้ว ${rounds} รอบ เป้าหมาย ${clock(target)}</p>
+    <div class="row"><button class="go" id="again">ซ้อมอีกรอบ</button><button id="back">ดูผลงานทั้งหมด</button><button id="home">หน้าปก</button></div></div>`;
+  $("again").onclick = startShow; $("back").onclick = showWorks; $("home").onclick = showCover;
+  beep(523); setTimeout(beep, 150, 784);
+}
+document.onkeydown = e => { if (e.key === "ArrowRight" && $("next")) $("next").click(); if (e.key === "ArrowLeft" && $("prev")) $("prev").click(); };
+
+// ---------- เสียงและโหมดมืด ----------
+function beep(tone) {
+  if (!soundOn) return;
+  audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.frequency.value = tone; g.gain.value = 0.12;
+  o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + 0.1);
+}
+function showSound() { $("sound").textContent = soundOn ? "เสียง: เปิด" : "เสียง: ปิด"; }
+function setDark(on) { document.body.classList.toggle("dark", on); $("dark").textContent = on ? "โหมดสว่าง" : "โหมดมืด"; save("dark", on); }
+$("sound").onclick = () => { soundOn = !soundOn; showSound(); beep(523); };
+$("dark").onclick = () => setDark(!document.body.classList.contains("dark"));
+
+// ---------- เปิดแอป ----------
+document.title = $("name").textContent = CONFIG["ชื่อแอป"];
+$("foot").textContent = "สร้างด้วย AI ช่วย: " + CONFIG["ผู้สร้าง"];
+const css = document.documentElement.style;
+css.setProperty("--main", CONFIG["สีหลัก"]); css.setProperty("--onMain", textOn(CONFIG["สีหลัก"]));
+css.setProperty("--second", CONFIG["สีรอง"]); css.setProperty("--onSecond", textOn(CONFIG["สีรอง"]));
+setDark(load("dark", false)); showSound(); showCover();
+</script>
+</body>
+</html>

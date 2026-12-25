@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI &amp; Vibe Coding</title>
+<meta name="description" content="รวมทุกลิงก์ของคลาส AI และ Vibe Coding: Notebook, App Studio, เกม และ Cheat Sheet">
+<meta name="theme-color" content="#070A24">
+<link rel="icon" href="bot-hello.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400..700&family=Kanit:wght@500;600;700&display=swap">
+<style>
+:root { --panel: #161C4A; --edge: #3A45A0; --ink: #F4F6FF; --soft: #CBD3F5; --dim: #A3AEDD; --cyan: #3FE0FF; --violet: #B58CFF; --pink: #FF7AB8; --gold: #FFCB45; --lime: #A8F04B; --red: #FF7C86; --navy: #0B1F4B;
+  --head: Kanit, "Leelawadee UI", "Noto Sans Thai", Thonburi, Tahoma, sans-serif; }
+* { box-sizing: border-box; margin: 0; }
+html { background: #070A24; scroll-behavior: smooth; }
+body { color: var(--soft); background: linear-gradient(180deg, #080B28 0, #080B28 min(100vh, 860px), #10144A 1300px, #2A1460 100%); font: 18px/1.65 Anuphan, "Leelawadee UI", "Noto Sans Thai", Thonburi, Tahoma, sans-serif; }
+h1, h2, h3 { font-family: var(--head); color: var(--ink); font-weight: 600; line-height: 1.35; }
+h2 { font-size: clamp(28px, 3.4vw, 40px); } h3 { font-size: 22px; }
+a { color: var(--cyan); } b { color: var(--ink); }
+:focus-visible { outline: 4px solid var(--gold); outline-offset: 3px; border-radius: 12px; }
+.wrap { width: min(1240px, 100%); margin: 0 auto; padding: 0 32px; }
+
+/* ภาพเปิดและปุ่มหลัก */
+.hero { position: relative; min-height: min(100vh, 860px); display: flex; flex-direction: column; justify-content: flex-end; padding: 34px 0 26px; overflow: hidden; }
+.hero picture { position: absolute; inset: 0 0 auto 0; height: 100%; } .hero picture img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 0; animation: zoom 16s ease-out both; transform-origin: 80% 30%; }
+@keyframes zoom { from { transform: scale(1.09); } to { transform: scale(1); } }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,10,36,.88) 0%, rgba(7,10,36,.5) 44%, rgba(7,10,36,0) 64%), linear-gradient(0deg, #080B28 2%, rgba(8,11,40,.75) 26%, rgba(8,11,40,0) 52%); }
+.hero .wrap { position: relative; z-index: 1; }
+h1 { font-size: clamp(54px, 8.2vw, 112px); font-weight: 700; line-height: 1.12; text-shadow: 0 6px 34px rgba(63,224,255,.5); }
+.hero p.lead { font-family: var(--head); font-weight: 500; font-size: clamp(20px, 2.1vw, 28px); line-height: 1.5; color: var(--cyan); margin: 10px 0 26px; }
+.big { display: grid; grid-template-columns: 1fr 1fr 1fr .86fr; gap: 16px; }
+.go { position: relative; display: flex; flex-direction: column; gap: 2px; min-height: 214px; padding: 18px 20px; border-radius: 26px; text-decoration: none; color: var(--navy); overflow: hidden; transition: transform .16s, box-shadow .16s; animation: rise .6s calc(var(--i) * 90ms) cubic-bezier(.2,.7,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(34px); } }
+.go:hover { transform: translateY(-6px); box-shadow: 0 16px 50px rgba(63,224,255,.4); }
+.go small { font-size: 16px; font-weight: 600; line-height: 1.4; } .go strong { font-family: var(--head); font-size: 27px; font-weight: 700; line-height: 1.25; } .go span { font-size: 17px; line-height: 1.5; max-width: 12.5em; font-weight: 500; }
+.go img { position: absolute; right: 2px; bottom: -14px; width: 118px; } .go .do { margin-top: auto; align-self: flex-start; background: var(--navy); color: #FFFFFF; font-family: var(--head); font-size: 18px; font-weight: 600; border-radius: 12px; padding: 7px 18px; max-width: none; }
+.c1 { background: var(--cyan); } .c2 { background: var(--violet); } .c3 { background: var(--gold); }
+.side { display: grid; gap: 16px; } .side .go { min-height: 0; justify-content: center; padding: 14px 20px 14px 84px; } .side .go strong { font-size: 23px; } .side .go span { font-size: 16px; } .side svg { position: absolute; left: 18px; top: 50%; width: 50px; height: 50px; margin-top: -25px; }
+.c4 { background: var(--pink); } .c5 { background: var(--lime); }
+
+section { padding: 44px 0 0; }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 18px; }
+/* แอป 5 ตัว */
+.apps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.apps a { background: var(--panel); border: 2px solid var(--edge); border-radius: 22px; overflow: hidden; text-decoration: none; color: var(--soft); transition: transform .16s, border-color .16s; }
+.apps a:hover { transform: translateY(-6px); border-color: var(--cyan); } .apps img { display: block; width: 100%; aspect-ratio: 39 / 46; object-fit: cover; object-position: 50% 0; }
+.apps div { padding: 12px 16px 16px; font-size: 16px; line-height: 1.5; } .apps h3 { font-size: 20px; }
+/* วิธีเปิด Colab */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; } .card { background: var(--panel); border: 2px solid var(--edge); border-radius: 22px; padding: 20px 22px; }
+.n { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--gold); color: var(--navy); font-family: var(--head); font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.dialog { background: #FFFFFF; color: #3C4043; border-radius: 14px; padding: 16px 20px; font: 16px/1.5 Roboto, Arial, sans-serif; margin: 12px 0; } .dialog b { color: #202124; } .dialog p { margin-top: 10px; text-align: right; font-weight: 600; color: #5F6368; } .dialog i { font-style: normal; color: #FFFFFF; background: #1560D4; border-radius: 6px; padding: 6px 14px; margin-left: 14px; box-shadow: 0 0 0 4px var(--gold); }
+.small { font-size: 16px; color: var(--dim); } .card ol { padding-left: 24px; margin-top: 8px; } .card li { margin: 6px 0; }
+.planb { background: #42164E; border-color: var(--pink); } .btn { display: inline-block; margin-top: 12px; background: var(--gold); color: var(--navy); font-family: var(--head); font-weight: 600; font-size: 19px; text-decoration: none; padding: 10px 24px; border-radius: 14px; }
+/* รู้เท่าทัน AI */
+.wise { display: grid; grid-template-columns: 220px 1fr; gap: 10px 34px; align-items: center; background: linear-gradient(120deg, #17392F, #0E2F5C); border: 2px solid var(--lime); border-radius: 28px; padding: 26px 32px; }
+.wise img { width: 100%; } .wise ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0; counter-reset: c; }
+.wise li { counter-increment: c; background: rgba(7,10,36,.5); border-radius: 18px; padding: 14px 18px; font-family: var(--head); font-size: 21px; line-height: 1.4; color: var(--ink); } .wise li::before { content: counter(c); display: block; color: var(--lime); font-size: 34px; font-weight: 700; line-height: 1.2; }
+details { background: #3A1450; border: 2px solid var(--pink); border-radius: 16px; padding: 10px 18px; margin-top: 12px; } summary { cursor: pointer; font-family: var(--head); font-weight: 600; font-size: 19px; color: var(--ink); min-height: 34px; } details p { margin: 6px 0 4px; }
+footer { text-align: center; padding: 44px 20px 34px; }
+@media (max-width: 1000px) { .big { grid-template-columns: 1fr 1fr; } .apps { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 700px) {
+  .wrap { padding: 0 16px; } .hero { display: block; min-height: 0; padding: 0 0 8px; } .hero picture { position: relative; display: block; height: 300px; overflow: hidden; } .hero picture img { height: 300px; object-position: 50% 18%; }
+  .hero::after { display: none; } .hero picture { -webkit-mask-image: linear-gradient(#000 52%, transparent 98%); mask-image: linear-gradient(#000 52%, transparent 98%); }
+  .hero .wrap { margin-top: -78px; } h1 { font-size: 50px; } .hero p.lead { margin: 4px 0 18px; }
+  .big, .steps, .two, .wise ol { grid-template-columns: 1fr; gap: 12px; } .go { min-height: 168px; } .go img { width: 108px; } .side { gap: 12px; } .side .go { min-height: 88px; }
+  .apps { grid-template-columns: 1fr 1fr; gap: 12px; } .apps a:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; } .apps div { padding: 10px 12px 14px; } .apps h3 { font-size: 18px; }
+  .wise { grid-template-columns: 1fr; padding: 20px 18px; } .wise > img { width: 130px; margin: 0 auto; } .wise li { display: flex; gap: 14px; align-items: center; font-size: 19px; } section { padding-top: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <picture><source media="(max-width: 700px)" srcset="hero-phone.jpg"><img src="hero.jpg" alt="หุ่นยนต์น้องเดายืนบนโน้ตบุ๊กที่ลอยเหนือแม่น้ำเจ้าพระยาตอนกลางคืน"></picture>
+  <div class="wrap">
+    <h1>AI &amp;<br>Vibe Coding</h1>
+    <p class="lead">คุยกับ AI ให้รู้เรื่อง แล้วสร้างแอปของตัวเองให้ได้ในวันเดียว</p>
+    <nav class="big" aria-label="ปุ่มหลักของคลาส">
+      <a class="go c1" style="--i:0" target="_blank" rel="noopener" href="https://colab.research.google.com/github/spped2000/ai-vibe-coding-class/blob/main/notebooks/1_ai_lab.ipynb"><small>ช่วงเช้า: Notebook 1</small><strong>ห้องทดลอง AI</strong><span>แอบดูว่า AI เดาคำอย่างไร</span><span class="do">เปิดใน Colab</span><img src="bot-think.svg" alt=""></a>
+      <a class="go c2" style="--i:1" target="_blank" rel="noopener" href="https://colab.research.google.com/github/spped2000/ai-vibe-coding-class/blob/main/notebooks/2_my_first_app.ipynb"><small>ช่วงบ่าย: Notebook 2</small><strong>แอปแรกของฉัน</strong><span>สั่ง AI สร้าง แล้วแก้ทีละรอบ</span><span class="do">เปิดใน Colab</span><img src="bot-code.svg" alt=""></a>
+      <a class="go c3" style="--i:2" href="studio.html"><small>ไม่ต้องใช้ Colab</small><strong>App Studio</strong><span>เลือกแอป ปรับเอง ดาวน์โหลดได้เลย</span><span class="do">เข้า Studio</span><img src="bot-point.svg" alt=""></a>
+      <div class="side">
+        <a class="go c4" style="--i:3" href="games.html"><svg viewBox="0 0 50 50" fill="none" stroke="#0B1F4B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14h20c7 0 11 8 12 17 .6 6-5 8-9 4l-4-5H16l-4 5c-4 4-9.600 2-9-4 1-9 5-17 12-17Z"/><path d="M16 19v7M12.500 22.500h7M33 20v.1M37 25v.1"/></svg><strong>เกมและ Quiz</strong><span>เล่นพร้อมกันทั้งห้อง</span></a>
+        <a class="go c5" style="--i:4" href="cheat-sheet.pdf"><svg viewBox="0 0 50 50" fill="none" stroke="#0B1F4B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4h19l10 10v32H11Z"/><path d="M30 4v10h10M18 23h14M18 30h14M18 37h8"/></svg><strong>Cheat Sheet</strong><span>สรุปทั้งวันใน PDF</span></a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="apps">
+    <div class="top"><h2>ลองเล่นแอปต้นแบบ</h2><p>ชอบตัวไหน เอาไปแก้ต่อใน <a href="studio.html">App Studio</a> ได้</p></div>
+    <div class="apps">
+      <a href="apps/vocab.html"><img src="thumb-vocab.webp" alt="" loading="lazy"><div><h3>ทายคำศัพท์</h3>กดให้ทันเวลา</div></a>
+      <a href="apps/gpa.html"><img src="thumb-gpa.webp" alt="" loading="lazy"><div><h3>เครื่องคิด GPA</h3>อีกนิดเดียวถึงเป้าไหม</div></a>
+      <a href="apps/portfolio.html"><img src="thumb-portfolio.webp" alt="" loading="lazy"><div><h3>Portfolio</h3>โชว์ผลงานและซ้อมเล่า</div></a>
+      <a href="apps/pomodoro.html"><img src="thumb-pomodoro.webp" alt="" loading="lazy"><div><h3>จับเวลาอ่านหนังสือ</h3>ตั้งใจ 1 รอบ ได้ 1 ต้น</div></a>
+      <a href="apps/faculty.html"><img src="thumb-faculty.webp" alt="" loading="lazy"><div><h3>เหมาะกับคณะอะไร</h3>8 ข้อ เล่นสนุก ๆ</div></a>
+    </div>
+  </section>
+
+  <section id="help">
+    <div class="top"><h2>เปิด Colab ครั้งแรก 3 ขั้น</h2><p>Colab คือสมุดโค้ดบนเว็บของ Google ยืมเครื่องแรง ๆ มาใช้ได้ฟรี</p></div>
+    <div class="steps">
+      <div class="card"><span class="n">1</span><h3>กดปุ่ม Notebook ด้านบน</h3><p>แล้วล็อกอินด้วยบัญชี Google ของเรา</p></div>
+      <div class="card"><span class="n">2</span><h3>กดปุ่มรันที่ "0 เตรียมเครื่อง"</h3><p>ปุ่มวงกลมมีรูปสามเหลี่ยม อยู่หน้าช่องแรก</p></div>
+      <div class="card"><span class="n">3</span><h3>เจอหน้าต่างเตือน กด Run anyway</h3><p>รอจนขึ้นกรอบสีเขียวว่า พร้อมแล้ว</p></div>
+    </div>
+    <div class="two">
+      <div class="card"><h3>ทำไม Google ต้องเตือน</h3>
+        <div class="dialog"><b>Warning: This notebook was not authored by Google</b><p>Cancel <i>Run anyway</i></p></div>
+        <p>แปลว่า ไฟล์นี้ Google ไม่ได้เขียน พี่เป็นคนทำ แล้วฝากไว้บน GitHub (เว็บฝากโค้ด) ไฟล์ของคลาสนี้กดได้ ส่วนไฟล์จากที่อื่น ถามก่อนทุกครั้งว่า <b>ใครเป็นคนทำ</b></p><p class="small">ภาพหน้าต่างวาดเพื่ออธิบาย ของจริงอาจต่างเล็กน้อย</p></div>
+      <div class="card planb"><h3>แผน B: Colab ไม่ให้เครื่อง</h3>
+        <ol><li>กดรันช่อง 0 อีก 1 ครั้ง ถ้าได้เครื่องที่ไม่มีการ์ดจอ (GPU) ก็ทำต่อได้ แค่ AI ตอบช้าลง</li><li>ยังไม่ได้ นั่งคู่กับเพื่อนที่ได้เครื่องแล้ว ช่วยกันคิดคำสั่ง</li><li>อยากทำของตัวเองเลย เปิด App Studio ทำแอปได้จนจบ ไม่ต้องรอเครื่อง</li></ol>
+        <a class="btn" href="studio.html">เปิด App Studio</a></div>
+    </div>
+  </section>
+
+  <section id="wise">
+    <div class="wise"><img src="bot-guess.svg" alt="น้องเดากำลังสงสัย"><div>
+      <h2>ใช้ AI อย่างรู้เท่าทัน</h2><p>AI เดาคำถัดไปเก่งมาก แต่เดาผิดแบบมั่นใจได้ ก่อนเชื่อ เช็ก 3 ข้อนี้</p>
+      <ol><li>มีแหล่งที่มาจริงไหม</li><li>อีกแหล่งพูดตรงกันไหม</li><li>สมเหตุสมผลไหม</li></ol>
+      <p>และอย่าพิมพ์ชื่อจริง เบอร์โทร เลขบัตร หรือรหัสผ่านให้ AI</p>
+      <details><summary>ถามห้อง: ถาม AI กลับว่า "แน่ใจไหม" นับเป็นการเช็กได้ไหม?</summary><p>ไม่ได้ เพราะ AI ตอบว่าแน่ใจได้ทั้งที่ผิด ต้องไปดูจากแหล่งอื่นที่ไม่ใช่ AI ตัวเดิม</p></details>
+    </div></div>
+  </section>
+</main>
+<footer>สอนโดย <a href="https://jobnatdhanai.com/" target="_blank" rel="noopener">Natdhanai (AGICAFET)</a></footer>
+</body>
+</html>

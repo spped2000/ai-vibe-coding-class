@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ศัพท์แป๊บเดียว</title>
+<style>
+/* สีหลักและสีรองมาจาก CONFIG ด้านล่าง ไม่ต้องแก้ตรงนี้ */
+:root { --main: #6C3BFF; --second: #FFD23F; --onMain: #FFFFFF; --onSecond: #160E33;
+  --line: #160E33; --card: #FFFFFF; --ink: #160E33; --soft: #544A75; --bg: var(--main); }
+body.dark { --card: #2B2150; --ink: #F6F2FF; --soft: #CFC5F0; --line: #07040F;
+  --bg: #150D2E; --bg: color-mix(in srgb, var(--main) 28%, #0B0718); }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; color: var(--ink); background: var(--bg);
+  background-image: radial-gradient(rgba(255,255,255,.17) 3px, transparent 3.5px); background-size: 34px 34px;
+  font: 18px/1.55 Kanit, Anuphan, "Leelawadee UI", "Noto Sans Thai", Thonburi, Tahoma, sans-serif; }
+button { font: inherit; font-weight: 700; color: var(--ink); background: var(--card); border: 4px solid var(--line); border-radius: 20px;
+  min-height: 56px; padding: 8px 22px; box-shadow: 0 7px 0 var(--line); cursor: pointer; transition: transform .1s, box-shadow .1s; }
+button:active { transform: translateY(6px); box-shadow: 0 1px 0 var(--line); }
+button:focus-visible { outline: 4px solid var(--second); outline-offset: 3px; }
+.go { background: var(--second); color: var(--onSecond); font-size: 24px; min-height: 68px; padding: 8px 38px; }
+.top { display: flex; gap: 10px; align-items: center; padding: 14px 18px; color: var(--onMain); }
+.top b { flex: 1; font-size: 20px; }
+.top button { min-height: 46px; padding: 4px 14px; font-size: 16px; border-width: 3px; border-radius: 14px; box-shadow: 0 4px 0 var(--line); }
+main { flex: 1; width: min(900px, 100%); margin: auto; padding: 6px 18px 26px; display: grid; align-content: center; justify-items: center; gap: 20px; text-align: center; }
+footer { text-align: center; padding: 12px; color: var(--onMain); font-size: 15px; }
+body.dark .top, body.dark footer, body.dark h1, body.dark .lead { color: #F6F2FF; }
+h1 { font-size: clamp(44px, 11vw, 92px); line-height: 1.25; font-weight: 800; color: var(--onMain); transform: rotate(-3deg); text-shadow: 0 6px 0 var(--line); }
+.lead { color: var(--onMain); font-size: 20px; max-width: 30em; }
+.card { background: var(--card); border: 4px solid var(--line); border-radius: 26px; box-shadow: 0 9px 0 var(--line); padding: 18px 26px; width: 100%; }
+.fan { display: flex; justify-content: center; }
+.fan span { background: var(--card); border: 4px solid var(--line); border-radius: 16px; padding: 10px 16px; font-weight: 700; margin: 0 -5px; animation: bob 2.4s ease-in-out infinite alternate; }
+.fan span:nth-child(1) { rotate: -8deg; } .fan span:nth-child(2) { background: var(--second); color: var(--onSecond); animation-delay: -1.2s; } .fan span:nth-child(3) { rotate: 7deg; animation-delay: -.6s; }
+@keyframes bob { to { transform: translateY(-12px); } }
+.row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.chip { background: var(--card); border: 3px solid var(--line); border-radius: 40px; padding: 4px 18px; font-weight: 700; }
+.bar { width: 100%; height: 22px; background: var(--card); border: 4px solid var(--line); border-radius: 20px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 100%; background: var(--second); }
+.word { font-size: clamp(38px, 9vw, 68px); font-weight: 800; line-height: 1.4; animation: drop .3s cubic-bezier(.2,.9,.3,1.3); }
+@keyframes drop { from { transform: translateY(-40px) rotate(-5deg); opacity: 0; } }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; }
+.grid button { min-height: 78px; font-size: clamp(18px, 4.6vw, 26px); padding: 8px; overflow-wrap: anywhere; }
+.grid .ok { background: #2FBF71; color: #06210F; } .grid .no { background: #FF6B6B; color: #2A0505; } .grid .off { opacity: .45; }
+.say { min-height: 32px; font-size: 20px; font-weight: 700; color: var(--onMain); } body.dark .say { color: #F6F2FF; }
+.score { font-size: clamp(70px, 18vw, 120px); font-weight: 800; line-height: 1.1; }
+.stars i { display: inline-block; width: 58px; height: 58px; margin: 0 5px; background: #C9C2DD; clip-path: polygon(50% 2%, 62% 36%, 98% 37%, 69% 59%, 80% 94%, 50% 73%, 20% 94%, 31% 59%, 2% 37%, 38% 36%); }
+.stars i.on { background: #FFB800; animation: drop .5s both; }
+.review { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-top: 8px; }
+.review p { border: 2px dashed var(--soft); border-radius: 12px; padding: 6px 12px; }
+@media (max-width: 480px) { .fan span { font-size: 15px; padding: 8px 11px; } .top b { font-size: 17px; } .chip { font-size: 16px; padding: 3px 12px; } .row { gap: 9px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top"><b id="name"></b><button id="sound"></button><button id="dark"></button></header>
+<main id="app"></main>
+<footer id="foot"></footer>
+
+<script>
+/*CONFIG-START*/const CONFIG = {
+  "ชื่อแอป": "ศัพท์แป๊บเดียว",
+  "ผู้สร้าง": "ชื่อผู้สร้าง",
+  "สีหลัก": "#6C3BFF",
+  "สีรอง": "#FFD23F",
+  "คำโปรย": "เห็นคำไทย กดคำอังกฤษให้ทัน ยิ่งไวยิ่งได้แต้ม",
+  "ปุ่มเริ่ม": "เริ่มเล่น",
+  "จำนวนข้อ": 10,
+  "วินาทีต่อข้อ": 10,
+  "คำชมตอนจบ": "เก่งมาก พักสายตาแล้วลองอีกรอบ",
+  "คำศัพท์": [
+    "แรงโน้มถ่วง = gravity",
+    "สมมติฐาน = hypothesis",
+    "การทดลอง = experiment",
+    "หลักฐาน = evidence",
+    "ตัวแปร = variable",
+    "สมการ = equation",
+    "พลังงาน = energy",
+    "สิ่งแวดล้อม = environment",
+    "ข้อมูล = data",
+    "แหล่งที่มา = source",
+    "อคติ = bias",
+    "ความเป็นส่วนตัว = privacy",
+    "ความรับผิดชอบ = responsibility",
+    "ความคิดสร้างสรรค์ = creativity",
+    "ความอยากรู้อยากเห็น = curiosity",
+    "การแก้ปัญหา = problem solving"
+  ]
+};/*CONFIG-END*/
+
+// ---------- ตัวช่วยเล็ก ๆ ----------
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");   // ให้ข้อความเป็นข้อความ ไม่กลายเป็นโค้ด
+const shuffle = list => list.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+const box = CONFIG["ชื่อแอป"] + "-";   // ชื่อช่องเก็บข้อมูลในเครื่อง
+const save = (key, value) => { try { localStorage.setItem(box + key, JSON.stringify(value)); } catch (e) {} };
+const load = (key, normal) => { try { return JSON.parse(localStorage.getItem(box + key)) ?? normal; } catch (e) { return normal; } };
+function textOn(hex) {   // เลือกตัวหนังสือสีเข้มหรือสีขาว ให้อ่านออกบนสีที่เราตั้ง
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  return r * 0.3 + g * 0.59 + b * 0.11 > 145 ? "#160E33" : "#FFFFFF";
+}
+
+// ---------- ข้อมูลของเกม ----------
+const words = CONFIG["คำศัพท์"].map(line => line.split("=").map(s => s.trim())).filter(w => w[0] && w[1]);
+const seconds = Math.max(3, Number(CONFIG["วินาทีต่อข้อ"]) || 10);
+let game = null, timer = null, audio = null;
+let best = load("best", 0), soundOn = false;
+
+// ---------- หน้าเริ่ม ----------
+function showStart() {
+  clearInterval(timer);
+  const sample = shuffle(words).slice(0, 3).map((w, i) => `<span>${esc(i === 1 ? w[0] : w[1])}</span>`).join("");
+  $("app").innerHTML = `<h1>${esc(CONFIG["ชื่อแอป"])}</h1><div class="fan">${sample}</div>
+    <p class="lead">${esc(CONFIG["คำโปรย"])}</p>
+    <button class="go" id="start">${esc(CONFIG["ปุ่มเริ่ม"])}</button>
+    <div class="row"><span class="chip">มี ${words.length} คำ</span><span class="chip">แต้มสูงสุด ${best}</span></div>`;
+  $("start").onclick = () => startGame(words);
+}
+
+// ---------- เริ่มเกมใหม่ ----------
+function startGame(list) {
+  if (words.length < 2) return $("start").textContent = "ใส่คำศัพท์อย่างน้อย 2 คำก่อนนะ";
+  const many = Math.max(1, Number(CONFIG["จำนวนข้อ"]) || 10);
+  game = { list: shuffle(list).slice(0, many), at: 0, score: 0, right: 0, combo: 0, missed: [] };
+  showQuestion();
+}
+
+// ---------- แสดงคำถาม 1 ข้อ ----------
+function showQuestion() {
+  const [thai, answer] = game.list[game.at];
+  const others = shuffle([...new Set(words.map(w => w[1]))].filter(w => w !== answer)).slice(0, 3);
+  $("app").innerHTML = `
+    <div class="row"><span class="chip">ข้อ ${game.at + 1} / ${game.list.length}</span><span class="chip">${game.score} แต้ม</span><span class="chip">ถูกติดกัน ${game.combo}</span></div>
+    <div class="bar"><i id="time"></i></div>
+    <div class="card"><div class="word">${esc(thai)}</div></div>
+    <div class="grid">${shuffle([answer, ...others]).map(w => `<button data-word="${esc(w)}">${esc(w)}</button>`).join("")}</div>
+    <p class="say" id="say" role="status">กดคำตอบ หรือกดเลข 1 ถึง 4</p>`;
+  document.querySelectorAll(".grid button").forEach(b => b.onclick = () => check(b.dataset.word));
+  const end = Date.now() + seconds * 1000;
+  clearInterval(timer);
+  timer = setInterval(() => {   // แถบเวลาค่อย ๆ หด
+    game.left = Math.max(0, end - Date.now()) / 1000;
+    $("time").style.width = game.left / seconds * 100 + "%";
+    if (game.left === 0) check(null);
+  }, 80);
+  game.left = seconds; game.open = true;
+}
+
+// ---------- ตรวจคำตอบ ----------
+function check(word) {
+  if (!game.open) return;
+  game.open = false; clearInterval(timer);
+  const [thai, answer] = game.list[game.at], right = word === answer;
+  if (right) {
+    game.combo++; game.right++;
+    const plus = 10 + Math.ceil(game.left) + (game.combo - 1) * 2;   // ตอบไวและถูกติดกันได้แต้มเพิ่ม
+    game.score += plus; $("say").textContent = "ถูกต้อง ได้ " + plus + " แต้ม"; beep(660); setTimeout(beep, 110, 880);
+  } else {
+    game.combo = 0; game.missed.push([thai, answer]);
+    $("say").textContent = (word ? "ยังไม่ใช่ " : "หมดเวลา ") + "คำตอบคือ " + answer; beep(190, 0.3);
+  }
+  document.querySelectorAll(".grid button").forEach(b => b.className = b.dataset.word === answer ? "ok" : b.dataset.word === word ? "no" : "off");
+  setTimeout(() => ++game.at < game.list.length ? showQuestion() : showEnd(), right ? 900 : 1900);
+}
+
+// ---------- หน้าจบ ----------
+function showEnd() {
+  const isNew = game.score > best, part = game.right / game.list.length;
+  if (isNew) { best = game.score; save("best", best); }
+  const stars = [0.4, 0.7, 0.95].map((need, i) => `<i class="${part >= need ? "on" : ""}" style="animation-delay:${i * 0.2}s"></i>`).join("");
+  $("app").innerHTML = `<div class="card"><div class="stars">${stars}</div><div class="score">${game.score}</div>
+      <p>ตอบถูก ${game.right} จาก ${game.list.length} ข้อ ${isNew ? "<b>ทำสถิติใหม่ได้แล้ว</b>" : "สถิติสูงสุด " + best}</p><p>${esc(CONFIG["คำชมตอนจบ"])}</p></div>
+    ${game.missed.length ? `<div class="card"><b>คำที่ควรทวน</b><div class="review">${game.missed.map(w => `<p>${esc(w[0])}<br><b>${esc(w[1])}</b></p>`).join("")}</div></div>` : ""}
+    <div class="row"><button class="go" id="again">เล่นอีกครั้ง</button>${game.missed.length ? `<button id="redo">ฝึกคำที่พลาด</button>` : ""}<button id="home">หน้าแรก</button></div>`;
+  $("again").onclick = () => startGame(words);
+  $("home").onclick = showStart;
+  if (game.missed.length) { const missed = game.missed; $("redo").onclick = () => startGame(missed); }
+}
+
+// ---------- เสียง โหมดมืด และคีย์บอร์ด ----------
+function beep(tone, long = 0.12) {
+  if (!soundOn) return;
+  audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.frequency.value = tone; g.gain.value = 0.12;
+  o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + long);
+}
+function showSound() { $("sound").textContent = soundOn ? "เสียง: เปิด" : "เสียง: ปิด"; }
+function setDark(on) { document.body.classList.toggle("dark", on); $("dark").textContent = on ? "โหมดสว่าง" : "โหมดมืด"; save("dark", on); }
+$("sound").onclick = () => { soundOn = !soundOn; showSound(); beep(660); };
+$("dark").onclick = () => setDark(!document.body.classList.contains("dark"));
+document.onkeydown = e => { const b = document.querySelectorAll(".grid button")[e.key - 1]; if (b && game.open) b.click(); };
+
+// ---------- เปิดแอป ----------
+document.title = $("name").textContent = CONFIG["ชื่อแอป"];
+$("foot").textContent = "สร้างด้วย AI ช่วย: " + CONFIG["ผู้สร้าง"];
+const css = document.documentElement.style;
+css.setProperty("--main", CONFIG["สีหลัก"]); css.setProperty("--onMain", textOn(CONFIG["สีหลัก"]));
+css.setProperty("--second", CONFIG["สีรอง"]); css.setProperty("--onSecond", textOn(CONFIG["สีรอง"]));
+setDark(load("dark", false)); showSound(); showStart();
+</script>
+</body>
+</html>

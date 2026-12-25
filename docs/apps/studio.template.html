@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Studio</title>
+<meta name="description" content="เลือกแอปต้นแบบ ปรับเอง ให้ AI ช่วย แล้วดาวน์โหลดแอปของเรา">
+<link rel="icon" href="{{BOT:code}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400..700&family=Kanit:wght@500;600;700&display=swap">
+<style>
+:root { --bg: #090D2B; --panel: #161C4A; --panel2: #1D2560; --edge: #3A45A0; --ink: #F4F6FF; --soft: #CBD3F5; --dim: #A3AEDD;
+  --cyan: #3FE0FF; --violet: #B58CFF; --pink: #FF7AB8; --gold: #FFCB45; --lime: #A8F04B; --red: #FF7C86; --navy: #0B1F4B;
+  --head: Kanit, "Leelawadee UI", "Noto Sans Thai", Thonburi, Tahoma, sans-serif; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { background: #070A24; }
+body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; color: var(--soft); background: linear-gradient(135deg, #070A24 0%, #10144A 55%, #2A1460 100%) fixed;
+  font: 17px/1.6 Anuphan, "Leelawadee UI", "Noto Sans Thai", Thonburi, Tahoma, sans-serif; }
+h1, h2, h3, .btn, .tab, legend, .lbl { font-family: var(--head); }
+h2 { font-size: 27px; line-height: 1.4; font-weight: 600; color: var(--ink); }
+h3 { font-size: 20px; line-height: 1.45; font-weight: 600; color: var(--ink); }
+b { color: var(--ink); } a { color: var(--cyan); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* ปุ่ม */
+.btn { font-size: 18px; font-weight: 600; line-height: 1.3; color: var(--ink); background: #2A3380; border: 2px solid transparent; border-radius: 14px; min-height: 48px; padding: 8px 20px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn:hover { border-color: var(--cyan); }
+.btn.main { background: var(--gold); color: var(--navy); } .btn.main:hover { border-color: var(--ink); }
+.btn.cyan { background: var(--cyan); color: var(--navy); } .btn.lime { background: var(--lime); color: var(--navy); }
+.btn.ghost { background: transparent; border-color: var(--edge); }
+.btn.small { font-size: 15px; min-height: 40px; padding: 5px 14px; border-radius: 11px; }
+.btn:disabled { background: #2A2F5C; color: #8F9ACB; cursor: not-allowed; border-color: transparent; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* หัวหน้าเว็บและแท็บ 4 ขั้น */
+header { display: flex; align-items: center; gap: 12px; padding: 8px 20px 4px; }
+header img { width: 42px; height: 46px; } header h1 { white-space: nowrap; font-size: 24px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+#saved { flex: 1; font-size: 15px; color: var(--dim); }
+nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 6px 20px 12px; }
+.tab { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 6px 16px; border-radius: 18px; border: 2px solid var(--edge); background: var(--panel); color: var(--soft); font-size: 19px; font-weight: 600; line-height: 1.25; cursor: pointer; text-align: left; }
+.tab i { font-style: normal; flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #2A3380; color: var(--ink); font-size: 23px; font-weight: 700; }
+.tab:hover { border-color: var(--cyan); }
+.tab[aria-current=step] { background: var(--gold); border-color: var(--gold); color: var(--navy); } .tab[aria-current=step] i { background: var(--navy); color: var(--gold); }
+
+/* พื้นที่ทำงาน: ซ้ายคือทำ ขวาคือดูผล */
+.work { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(440px, 43fr) 57fr; gap: 16px; padding: 0 20px 16px; }
+.pane { background: rgba(22,28,74,.82); border: 2px solid var(--edge); border-radius: 22px; min-height: 0; }
+#left { overflow: auto; padding: 18px 22px 26px; scrollbar-color: var(--edge) transparent; }
+.work.wide { grid-template-columns: 1fr; } .work.wide #right { display: none; } .work.wide #left { background: none; border: 0; padding: 0 0 20px; }
+.stack { display: grid; gap: 14px; align-content: start; }
+
+/* ขั้น 1 การ์ดแอป */
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.app { display: grid; grid-template-columns: 172px 1fr; background: var(--panel); border: 2px solid var(--edge); border-radius: 22px; overflow: hidden; text-align: left; color: inherit; font: inherit; cursor: pointer; padding: 0; transition: transform .16s, border-color .16s; }
+.app:hover { border-color: var(--cyan); transform: translateY(-4px); }
+.mini { position: relative; height: 232px; overflow: hidden; background: #0C1138; } .mini iframe { position: absolute; left: 0; top: 0; width: 390px; height: 527px; border: 0; transform: scale(.4411); transform-origin: 0 0; pointer-events: none; }
+.app .txt { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; } .app .txt span { font-size: 16px; line-height: 1.5; } .app .btn { margin-top: auto; align-self: start; }
+.app.ai { background: linear-gradient(150deg, #2C1C66, #42164E); border-color: var(--violet); } .app.ai .mini { background: none; display: grid; place-items: center; } .app.ai img { width: 148px; }
+
+/* ฟอร์ม */
+.f { display: grid; gap: 4px; } .f > label, .lbl { font-family: var(--head); font-size: 17px; font-weight: 600; color: var(--ink); }
+.hint { font-size: 15px; line-height: 1.5; color: var(--dim); } .warn { font-size: 15px; color: var(--gold); }
+input[type=text], input[type=number], textarea { width: 100%; font: inherit; color: var(--ink); background: #0C1138; border: 2px solid var(--edge); border-radius: 12px; padding: 8px 13px; min-height: 46px; }
+textarea { resize: vertical; line-height: 1.6; } input::placeholder, textarea::placeholder { color: #7F8BC4; }
+input[type=number] { width: 130px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+input[type=color] { width: 100%; height: 48px; padding: 4px; border: 2px solid var(--edge); border-radius: 12px; background: #0C1138; cursor: pointer; }
+.sets { display: flex; flex-wrap: wrap; gap: 8px; } .sets button { width: 52px; height: 40px; border-radius: 12px; border: 2px solid var(--edge); cursor: pointer; } .sets button:hover { border-color: var(--ink); }
+.group { border: 0; border-top: 2px solid var(--edge); padding: 12px 0 0; display: grid; gap: 14px; min-width: 0; } .group legend { padding: 0 12px 0 0; font-size: 20px; font-weight: 600; color: var(--cyan); }
+.item { background: #12183F; border: 2px solid var(--edge); border-radius: 16px; padding: 12px; display: grid; gap: 8px; }
+details { border: 2px solid var(--edge); border-radius: 14px; padding: 8px 14px; } summary { cursor: pointer; font-family: var(--head); font-weight: 600; color: var(--ink); min-height: 32px; } details[open] summary { margin-bottom: 8px; }
+.code { font: 14px/1.5 Consolas, "Cascadia Mono", monospace; white-space: pre; }
+
+/* ขั้น 3 */
+.subs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .subs button { font-family: var(--head); font-size: 17px; font-weight: 600; line-height: 1.3; min-height: 50px; border-radius: 13px; border: 2px solid var(--edge); background: #12183F; color: var(--soft); cursor: pointer; padding: 4px 8px; }
+.subs button[aria-pressed=true] { background: var(--violet); border-color: var(--violet); color: var(--navy); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; } .chips button { font: inherit; font-size: 15px; min-height: 40px; border-radius: 22px; border: 2px solid var(--edge); background: transparent; color: var(--soft); padding: 3px 14px; cursor: pointer; } .chips button:hover { border-color: var(--cyan); color: var(--ink); }
+#paper { display: flex; flex-direction: column; gap: 12px; padding: 18px 22px; }
+.paper { flex: 1; overflow: auto; min-height: 0; background: #F4F6FF; color: #33415F; border-radius: 16px; padding: 18px 22px; font: 17px/1.75 Anuphan, "Leelawadee UI", "Noto Sans Thai", Thonburi, Tahoma, sans-serif; white-space: pre-wrap; overflow-wrap: anywhere; }
+.paper b { color: #0B1F4B; background: #FFE08A; border-radius: 6px; padding: 1px 6px; } .paper .empty { background: #FFD3E6; color: #7E1448; }
+.short { max-height: 210px; font-size: 15px; line-height: 1.6; padding: 12px 16px; flex: none; }
+.note { border-radius: 14px; padding: 12px 16px; background: #12275A; border: 2px solid var(--cyan); color: var(--soft); } .note.bad { background: #44182F; border-color: var(--red); } .note.good { background: #17392F; border-color: var(--lime); } .note.gold { background: #3A2E18; border-color: var(--gold); }
+
+/* ขั้น 4 */
+.check { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; background: #12183F; border: 2px solid var(--edge); border-radius: 18px; padding: 13px 16px; cursor: pointer; }
+.check input { width: 36px; height: 36px; accent-color: var(--lime); margin: 2px 0 0; cursor: pointer; } .check:has(input:checked) { border-color: var(--lime); background: #17392F; }
+.ready { animation: glow 1.4s ease-in-out infinite alternate; } @keyframes glow { to { box-shadow: 0 0 34px rgba(168,240,75,.75); } }
+
+/* จอดูตัวอย่าง */
+#right { display: flex; flex-direction: column; min-width: 0; position: relative; } #right > section { flex: 1; min-height: 0; }
+#preview { display: flex; flex-direction: column; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px; border-bottom: 2px solid var(--edge); }
+.seg { display: flex; border: 2px solid var(--edge); border-radius: 12px; overflow: hidden; } .seg button { font-family: var(--head); font-size: 15px; font-weight: 600; min-height: 38px; padding: 4px 14px; border: 0; background: transparent; color: var(--soft); cursor: pointer; } .seg button[aria-pressed=true] { background: var(--cyan); color: var(--navy); }
+.bar .grow { flex: 1; }
+#stage { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+#device { position: absolute; left: 50%; top: 50%; transform-origin: 0 0; background: #05071C; border: 12px solid #05071C; border-radius: 40px; box-shadow: 0 0 0 3px var(--edge), 0 18px 60px rgba(63,224,255,.22); }
+#device.laptop { border-radius: 20px; border-width: 14px; } #device.bare { border: 0; border-radius: 0; box-shadow: none; }
+#device iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #FFFFFF; border-radius: 28px; } #device.laptop iframe { border-radius: 8px; } #device.bare iframe { border-radius: 0; }
+#empty { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; padding: 20px; } #empty img { width: 150px; }
+#oops { margin: 0 14px 12px; } #oops p { font-size: 15px; overflow-wrap: anywhere; }
+#right.full { position: fixed; inset: 0; z-index: 20; border-radius: 0; border: 0; background: #070A24; }
+#history { position: absolute; inset: 0; z-index: 30; background: #0F1540; border-radius: 20px; padding: 18px 22px; overflow: auto; } #history.over { position: fixed; border-radius: 0; }
+.ver { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding: 10px 14px; border: 2px solid var(--edge); border-radius: 14px; margin-top: 10px; background: var(--panel); } .ver.now { border-color: var(--gold); } .ver span { font-size: 15px; color: var(--dim); overflow-wrap: anywhere; }
+#toast { position: fixed; left: 50%; top: 12px; transform: translate(-50%, -30px); opacity: 0; pointer-events: none; z-index: 60; background: var(--lime); color: var(--navy); font-family: var(--head); font-weight: 600; font-size: 18px; border-radius: 16px; padding: 11px 24px; transition: .25s; max-width: 92vw; text-align: center; } #toast.on { opacity: 1; transform: translate(-50%, 0); }
+#dock, .mob { display: none; }
+
+@media (min-width: 901px) and (max-height: 700px) { .mini { height: 186px; } .mini iframe { height: 423px; } .app.ai img { width: 116px; } .app .txt { padding: 10px 14px; } .app .txt span { font-size: 15px; } }
+@media (max-width: 1240px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) {
+  body { height: auto; min-height: 100vh; min-height: 100dvh; padding-bottom: 78px; } html { scroll-padding-top: 84px; }
+  header { padding: 8px 14px 2px; } header img { width: 34px; height: 38px; } header h1 { font-size: 21px; } #saved { display: none; } header .btn { white-space: nowrap; padding: 4px 11px; } header h1 { flex: 1; } .lap { display: none; } .mob { display: inline !important; }
+  #right.full #openHistory { display: none; }
+  nav { position: sticky; top: 0; z-index: 10; background: #0B0F35; padding: 8px 10px; gap: 6px; } .tab { flex-direction: column; gap: 2px; font-size: 14px; text-align: center; padding: 6px 2px; border-radius: 14px; min-height: 66px; justify-content: center; } .tab i { width: 30px; height: 30px; font-size: 18px; }
+  .work, .work.wide { display: block; padding: 12px 12px 20px; } #left { overflow: visible; padding: 16px 14px 22px; } h2 { font-size: 23px; }
+  .gallery { grid-template-columns: 1fr; } .app { grid-template-columns: 138px 1fr; } .mini { height: 206px; } .mini iframe { height: 583px; transform: scale(.3539); } .app.ai img { width: 118px; }
+  #right:not(.full) { background: none; border: 0; } #right:not(.full) #preview { display: none; } #paper { margin-top: 14px; background: var(--panel); border-radius: 22px; padding: 16px 14px; } #paper .paper { max-height: 420px; }
+  #dock { display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; padding: 10px 12px; background: #0B0F35; border-top: 2px solid var(--edge); } #dock .btn { flex: 1; }
+  .bar { padding: 8px; } #toast { width: max-content; font-size: 17px; padding: 10px 18px; }
+}
+@media (max-width: 480px) { .subs button { font-size: 15px; } .btn { font-size: 17px; padding: 8px 16px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <img src="{{BOT:code}}" alt=""><h1>App Studio</h1><span id="saved" role="status"></span>
+  <button class="btn small ghost" id="restart">เริ่มงานใหม่</button><a class="btn small ghost" href="index.html">หน้าคลาส</a>
+</header>
+<nav aria-label="4 ขั้นตอน">
+  <button class="tab" data-step="1"><i>1</i>เลือกแอป</button><button class="tab" data-step="2"><i>2</i>ปรับเอง</button>
+  <button class="tab" data-step="3"><i>3</i>ให้ AI ช่วย</button><button class="tab" data-step="4"><i>4</i>เช็กก่อนปล่อย</button>
+</nav>
+<div class="work" id="work">
+  <main class="pane" id="left"></main>
+  <aside class="pane" id="right">
+    <section id="paper" hidden>
+      <div class="row"><h3 style="flex:1">ข้อความที่จะส่งให้ AI</h3><button class="btn small ghost" id="toApp">ดูแอปตอนนี้</button></div>
+      <div class="paper" id="promptText"></div>
+      <div class="row"><button class="btn main" id="copyPrompt">คัดลอกข้อความ</button><a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">เปิด Gemini แท็บใหม่</a></div>
+      <p class="hint">วางใน Gemini แล้วกดส่ง ได้โค้ดมาเมื่อไหร่ กลับมาที่ช่อง ข วางคำตอบ</p>
+    </section>
+    <section id="preview">
+      <div class="bar">
+        <div class="seg" role="group" aria-label="ขนาดจอ"><button data-device="phone">จอมือถือ</button><button data-device="laptop">จอคอม</button></div>
+        <button class="btn small ghost" id="replay">เปิดใหม่</button><button class="btn small ghost" id="full">เต็มจอ</button><span class="grow"></span>
+        <button class="btn small ghost" id="toPaper" hidden>ดูคำสั่ง</button><button class="btn small" id="openHistory">ประวัติ</button>
+      </div>
+      <div id="stage"><div id="device" hidden></div><div id="empty"><img src="{{BOT:guess}}" alt=""><h3>ยังไม่มีแอปให้ดู</h3><p>เลือกแอปต้นแบบ หรือวางโค้ดจาก AI แล้วแอปจะมาอยู่ตรงนี้</p></div></div>
+      <div class="note bad" id="oops" hidden></div>
+    </section>
+    <section id="history" hidden></section>
+  </aside>
+</div>
+<div id="dock"><button class="btn main" id="dockView">ดูแอปของเรา</button><button class="btn" id="dockHistory">ประวัติ</button></div>
+<div id="toast" role="status"></div>
+
+<script type="application/json" id="apps">{{APPS}}</script>
+<script>
+"use strict";
+const APPS = JSON.parse(document.getElementById("apps").textContent);   // แอปต้นแบบ 5 ตัว ฝังมาในไฟล์นี้แล้ว
+const BOT = { hello: "{{BOT:hello}}", code: "{{BOT:code}}", sure: "{{BOT:sure}}", point: "{{BOT:point}}", oops: "{{BOT:oops}}" };
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const KEY = "app-studio-1", MAX_VERSIONS = 40;
+const FRESH = () => ({ step: 1, sub: "a", device: "phone", app: "", html: "", versions: [], count: 0, prompt: { name: "", help: "", who: "", f1: "", f2: "", f3: "", style: "" }, fix: { press: "", got: "", want: "" }, checks: [false, false, false, false] });
+let S = FRESH(), showApp = false, clicks = 0, lastError = "", formKeys = {};
+
+// ---------------------------------------------------------------- บันทึกอัตโนมัติ
+let canSave = true;
+function autosave() {
+  while (true) {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); canSave = true; break; }
+    catch (e) { if (S.versions.length > 3 && /quota/i.test(e.name + e.message)) S.versions.splice(0, Math.ceil(S.versions.length / 3)); else { canSave = false; break; } }
+  }
+  const t = new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" });
+  $("saved").textContent = !S.html ? "ไม่ต้องล็อกอิน งานอยู่ในเครื่องนี้เท่านั้น" : canSave ? "บันทึกในเครื่องนี้แล้ว " + t : "เครื่องนี้บันทึกอัตโนมัติไม่ได้ อย่าลืมดาวน์โหลดก่อนปิด";
+}
+function toast(text) { const t = $("toast"); t.textContent = text; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2600); }
+
+// ---------------------------------------------------------------- CONFIG: อ่านและเขียนกลับ
+const BLOCK = /\/\*CONFIG-START\*\/([\s\S]*?)\/\*CONFIG-END\*\//;
+function readConfig(html) {
+  const m = html.match(BLOCK); if (!m) return null;
+  try { const c = JSON.parse(m[1].trim().replace(/^(const|let|var)\s+CONFIG\s*=\s*/, "").replace(/;\s*$/, "")); return c && typeof c === "object" && !Array.isArray(c) ? c : null; } catch (e) { return null; }
+}
+function writeConfig(html, config) {
+  const json = JSON.stringify(config, null, 2).replace(/</g, "\\u003c").replace(/\*\//g, "*\\/").replace(/[\u2028\u2029]/g, " ");
+  html = html.replace(BLOCK, () => "/*CONFIG-START*/const CONFIG = " + json + ";/*CONFIG-END*/");
+  return config["ชื่อแอป"] ? html.replace(/<title>[\s\S]*?<\/title>/i, () => "<title>" + esc(config["ชื่อแอป"]) + "</title>") : html;
+}
+function appTitle() {
+  const c = readConfig(S.html); if (c && c["ชื่อแอป"]) return String(c["ชื่อแอป"]);
+  const t = new DOMParser().parseFromString(S.html, "text/html").title.trim(); return t || "แอปของฉัน";
+}
+
+// ---------------------------------------------------------------- เวอร์ชัน: ทุกการแก้เก็บเป็นเวอร์ชันใหม่ ของเก่าไม่หาย
+function commit(note) {
+  const last = S.versions[S.versions.length - 1];
+  if (last && last.html === S.html) return;
+  if (last && last.note === note && note.startsWith("แก้ ") && Date.now() - last.at < 15000) { last.html = S.html; last.at = Date.now(); }   // พิมพ์ช่องเดิมต่อเนื่อง นับเป็นเวอร์ชันเดียว
+  else { S.versions.push({ n: ++S.count, at: Date.now(), note, app: S.app, html: S.html }); if (S.versions.length > MAX_VERSIONS) S.versions.shift(); }
+  drawCounts(); autosave();
+}
+function useHTML(html, note, app) {
+  flushEdit(); S.html = html; if (app !== undefined) S.app = app; S.checks = [false, false, false, false]; commit(note); showPreview();
+}
+function restore(n) {
+  const v = S.versions.find(x => x.n === n); if (!v) return;
+  useHTML(v.html, "ย้อนกลับไปใช้เวอร์ชัน " + n, v.app); toast("กลับไปใช้เวอร์ชัน " + n + " แล้ว"); closeHistory(); draw();
+}
+function drawCounts() { const n = S.versions.length ? S.versions[S.versions.length - 1].n : 0; $("openHistory").textContent = $("dockHistory").textContent = n ? "ประวัติ: เวอร์ชัน " + n : "ประวัติ"; }
+function openHistory() {
+  flushEdit(); const h = $("history"), now = S.versions.length ? S.versions[S.versions.length - 1].n : 0;
+  h.classList.toggle("over", innerWidth <= 900); h.hidden = false;
+  h.innerHTML = `<div class="row"><h2 style="flex:1">ประวัติเวอร์ชัน</h2><button class="btn small" id="closeHistory">ปิด</button></div><p class="hint">แก้แล้วแย่ลง ย้อนกลับได้ ของเดิมไม่หาย</p>` +
+    ([...S.versions].reverse().map(v => `<div class="ver ${v.n === now ? "now" : ""}"><div><b>เวอร์ชัน ${v.n}</b><br><span>${esc(v.note)} เวลา ${new Date(v.at).toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" })}</span></div>${v.n === now ? "<span>ใช้อยู่ตอนนี้</span>" : `<button class="btn small cyan" data-restore="${v.n}">ย้อนกลับ</button>`}</div>`).join("") || `<p style="margin-top:14px">ยังไม่มีเวอร์ชัน เลือกแอปก่อนนะ</p>`);
+  $("closeHistory").onclick = closeHistory; h.querySelectorAll("[data-restore]").forEach(b => b.onclick = () => restore(Number(b.dataset.restore)));
+  if (h.classList.contains("over")) document.body.appendChild(h);
+  $("closeHistory").focus();
+}
+function closeHistory() { const h = $("history"); h.hidden = true; $("right").appendChild(h); }
+
+// ---------------------------------------------------------------- จอดูตัวอย่าง: iframe แยกขาดจากหน้านี้ (sandbox)
+// โค้ดบรรทัดเดียวนี้ใส่เฉพาะตอนดูตัวอย่าง ไม่ติดไปในไฟล์ที่ดาวน์โหลด: ทำ localStorage จำลอง ส่งข่าวเมื่อมี error และแสดง alert ในหน้า
+const HELPER = "<scr" + "ipt>" + `(function(){function mem(){var m=new Map();return{getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(String(k))},clear:function(){m.clear()},key:function(i){return Array.from(m.keys())[i]||null},get length(){return m.size}}}["localStorage","sessionStorage"].forEach(function(n){try{Object.defineProperty(window,n,{value:mem(),configurable:true})}catch(e){}});function send(t,a,b){parent.postMessage({studio:t,text:String(a||""),line:b||0},"*")}addEventListener("error",function(e){if(e.message)send("error",e.message,e.lineno)});addEventListener("unhandledrejection",function(e){send("error",e.reason&&e.reason.message||e.reason,0)});function say(t){var d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;left:12px;right:12px;top:12px;z-index:2147483647;background:#0B1F4B;color:#fff;font:600 17px/1.5 Tahoma,sans-serif;padding:14px 18px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.4)";(document.body||document.documentElement).appendChild(d);setTimeout(function(){d.remove()},2600)}window.alert=function(t){say(t)};window.confirm=function(t){say(t);return true};window.prompt=function(t,d){say(t);return d||""};addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button,a,input,select,summary,[onclick]");if(!b)return;send("click");if(b.form&&(b.type==="submit")&&!e.defaultPrevented){e.preventDefault();if(b.form.noValidate||b.form.reportValidity())b.form.dispatchEvent(new SubmitEvent("submit",{bubbles:true,cancelable:true,submitter:b}))}});})()` + "</scr" + "ipt>";
+function withHelper(html) {
+  if (/<head[^>]*>/i.test(html)) return html.replace(/<head[^>]*>/i, m => m + HELPER);
+  if (/<html[^>]*>/i.test(html)) return html.replace(/<html[^>]*>/i, m => m + HELPER);
+  return html.replace(/^(\s*<!doctype[^>]*>)?/i, m => m + HELPER);
+}
+function makeFrame(html, title) {
+  const f = document.createElement("iframe"); f.setAttribute("sandbox", "allow-scripts"); f.title = title; f.srcdoc = withHelper(html); return f;
+}
+let frame = null, shown = "";
+function showPreview() {
+  shown = S.html;
+  $("device").hidden = !S.html; $("empty").hidden = !!S.html; clicks = 0; lastError = ""; $("oops").hidden = true; drawHints();
+  if (!S.html) { $("device").innerHTML = ""; frame = null; return; }
+  const next = makeFrame(S.html, "ตัวอย่างแอปของเรา"); frame = next; next.style.opacity = 0;
+  const swap = () => { if (frame !== next) return next.remove(); next.style.opacity = 1; [...$("device").children].forEach(x => x !== next && x.remove()); };   // เปลี่ยนภาพเมื่อของใหม่พร้อม จะได้ไม่กะพริบ
+  next.onload = swap; setTimeout(swap, 1500); $("device").appendChild(next); fit();
+}
+function fit() {
+  const stage = $("stage"), d = $("device"), full = $("right").classList.contains("full"), w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+  const small = innerWidth <= 900, bare = full && (S.device === "laptop" ? !small : small);   // เต็มจอ: ใช้พื้นที่จริงทั้งหมด
+  const [dw, dh] = bare ? [w, h] : S.device === "phone" ? [390, 700] : [1280, 720], edge = bare ? 0 : S.device === "phone" ? 24 : 28;
+  const k = bare ? 1 : Math.min((w - 24) / (dw + edge), (h - 24) / (dh + edge), 1);
+  d.className = (bare ? "bare " : "") + S.device; d.style.width = dw + edge + "px"; d.style.height = dh + edge + "px";
+  d.style.transform = `scale(${k}) translate(-50%, -50%)`;
+  document.querySelectorAll("[data-device]").forEach(b => b.setAttribute("aria-pressed", b.dataset.device === S.device));
+}
+new ResizeObserver(fit).observe($("stage"));
+addEventListener("message", e => {
+  if (!frame || e.source !== frame.contentWindow || !e.data || !e.data.studio) return;
+  if (e.data.studio === "click") { clicks++; drawHints(); }
+  if (e.data.studio === "error") {
+    lastError = e.data.text.slice(0, 300) + (e.data.line ? " (บรรทัด " + Number(e.data.line) + ")" : "");
+    $("oops").hidden = false; $("oops").innerHTML = `<p><b>แอปสะดุด:</b> ${esc(lastError)}</p><button class="btn small" id="toFix" style="margin-top:6px">เอาไปบอก AI</button>`;
+    $("toFix").onclick = () => { S.sub = "c"; setFull(false); go(3); }; drawHints();
+  }
+});
+function setFull(on) { $("right").classList.toggle("full", on); $("full").textContent = on ? "ย่อกลับ" : "เต็มจอ"; if (on) { showApp = true; panes(); } fit(); }
+
+// ---------------------------------------------------------------- เปลี่ยนขั้น
+function go(step) { flushEdit(); S.step = step; showApp = step !== 3 || S.sub !== "a"; draw(); $("left").scrollTop = 0; if (innerWidth <= 900) scrollTo(0, 0); }
+function panes() {
+  const ask = S.step === 3 && S.sub === "a";
+  $("work").classList.toggle("wide", S.step === 1 && !$("right").classList.contains("full"));
+  $("paper").hidden = !ask || showApp; $("preview").hidden = ask && !showApp; $("toPaper").hidden = !ask;
+}
+function draw() {
+  document.querySelectorAll("[data-step]").forEach(b => Number(b.dataset.step) === S.step ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"));
+  panes(); ({ 1: drawPick, 2: drawForm, 3: drawAsk, 4: drawCheck })[S.step](); drawCounts(); fit(); autosave();
+}
+const needApp = () => `<div class="stack" style="justify-items:start"><img src="${BOT.point}" alt="" width="130"><h2>ยังไม่มีแอป</h2><p>เลือกแอปต้นแบบก่อน หรือให้ AI สร้างให้ แล้วค่อยกลับมาขั้นนี้</p><div class="row"><button class="btn main" data-go="1">เลือกแอปต้นแบบ</button><button class="btn" data-go="3">ให้ AI ช่วยสร้าง</button></div></div>`;
+document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(Number(b.dataset.go)); });
+
+// ---------------------------------------------------------------- ขั้น 1 เลือกแอปต้นแบบ
+function drawPick() {
+  $("left").innerHTML = `<div class="stack"><div><h2>เลือกแอปที่ชอบ แล้วทำให้เป็นของเรา</h2><p>ทุกตัวเล่นได้จริงแล้ว ขั้นต่อไปคือเปลี่ยนสี ข้อความ และข้อมูลข้างใน</p></div><div class="gallery">` +
+    APPS.map(a => `<button class="app" data-app="${a.id}"><div class="mini" aria-hidden="true"></div><div class="txt"><h3>${esc(a.name)}</h3><span>${esc(a.about)}</span><span class="btn small ${S.app === a.id ? "cyan" : "main"}">${S.app === a.id ? "ทำต่อ" : "ใช้แอปนี้"}</span></div></button>`).join("") +
+    `<button class="app ai" id="fromAI"><div class="mini" aria-hidden="true"><img src="${BOT.code}" alt=""></div><div class="txt"><h3>เริ่มจาก AI</h3><span>มีไอเดียของตัวเอง เขียนคำสั่งให้ AI สร้างแอปใหม่ทั้งตัว</span><span class="btn small main">เขียนคำสั่ง</span></div></button></div></div>`;
+  $("fromAI").onclick = () => { S.sub = "a"; go(3); };
+  document.querySelectorAll("[data-app]").forEach((b, i) => {
+    const a = APPS.find(x => x.id === b.dataset.app);
+    setTimeout(() => { if (!b.isConnected) return; const f = makeFrame(a.html, ""); f.tabIndex = -1; b.querySelector(".mini").appendChild(f); }, 60 + i * 140);   // โหลดทีละตัว เครื่องช้าจะได้ไม่ค้าง
+    b.onclick = () => { if (S.app !== a.id) { useHTML(a.html, "เริ่มจากแอป " + a.name, a.id); toast("ได้แอปแล้ว มาปรับให้เป็นของเรากัน"); } go(2); };
+  });
+}
+
+// ---------------------------------------------------------------- ขั้น 2 ปรับเอง: สร้างแบบฟอร์มจาก CONFIG
+const HELP = {
+  "ชื่อแอป": "สั้น จำง่าย ใช้เป็นชื่อไฟล์ด้วย", "ผู้สร้าง": "ใช้ชื่อเล่นหรือชื่อทีมพอ", "คำศัพท์": "บรรทัดละ 1 คำ เขียนแบบ: ไทย = อังกฤษ", "วิชา": "บรรทัดละ 1 วิชา เขียนแบบ: ชื่อวิชา = หน่วยกิต",
+  "คำทักตามเกรด": "เขียนแบบ: เกรดขั้นต่ำ = คำทัก", "ผลงาน": "บรรทัดละ 1 ชิ้น เขียนแบบ: ชื่อ | ประเภท | ทำอะไร | ได้เรียนรู้อะไร", "ทักษะ (เต็ม 5)": "เขียนแบบ: ทักษะ = 1 ถึง 5",
+  "ป้ายเตือน": "ใส่ผลงานจริงแล้ว ลบข้อความนี้ได้เลย", "ชื่อที่ใช้โชว์": "ใช้ชื่อเล่นหรือฉายา ไม่ต้องใส่ชื่อจริง", "จะทำอะไร": "บรรทัดละ 1 อย่าง", "คำพูดตอนพัก": "บรรทัดละ 1 ประโยค", "สิ่งที่กำลังจะทำต่อ": "บรรทัดละ 1 อย่าง",
+  "กลุ่มคณะ": "เขียนแบบ: ชื่อย่อ | ชื่อเต็ม | เหมาะกับคนแบบไหน | ลองทำอะไร", "คำถาม": "คำตอบเขียนแบบ: ข้อความ = ชื่อย่อที่ได้ 2 แต้ม, ชื่อย่อที่ได้ 1 แต้ม" };
+const SETS = [["#6C3BFF", "#FFD23F"], ["#0B63CE", "#FF9F43"], ["#C2255C", "#FFE066"], ["#1F7A4D", "#FFB347"], ["#14213D", "#3FE0FF"], ["#FF5A36", "#0E7C7B"], ["#7B2CBF", "#A8F04B"], ["#B5179E", "#7CE3FF"]];
+const isColor = v => typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v);
+const markOf = list => ["|", "="].find(m => list.filter(l => l.includes(m)).length > list.length / 2) || "";
+let config = null, editTimer = null, pending = "";
+
+function drawForm() {
+  if (!S.html) return $("left").innerHTML = needApp();
+  config = readConfig(S.html); formKeys = {};
+  const codeBox = `<details id="codeBox" ${config ? "" : "open"}><summary>ดูโค้ดทั้งไฟล์ (${S.html.split("\n").length} บรรทัด)</summary><textarea class="code" id="code" rows="12" spellcheck="false" aria-label="โค้ดทั้งไฟล์"></textarea><button class="btn small" id="useCode" style="margin-top:8px">ใช้โค้ดที่แก้</button></details>`;
+  if (!config) $("left").innerHTML = `<div class="stack"><h2>แอปนี้ AI เขียนให้ทั้งไฟล์</h2><p>เลยยังไม่มีแบบฟอร์มให้กรอก อยากเปลี่ยนอะไร บอก AI ทีละเรื่องในขั้น 3 ได้เลย</p><div class="row"><button class="btn main" id="goFix">ไปสั่งแก้</button><button class="btn" data-go="4">เช็กก่อนปล่อย</button></div>${codeBox}</div>`;
+  else {
+    const keys = Object.keys(config), colors = keys.filter(k => isColor(config[k])), top = keys.filter(k => ["ชื่อแอป", "ผู้สร้าง"].includes(k)), lists = keys.filter(k => Array.isArray(config[k])), rest = keys.filter(k => !colors.includes(k) && !top.includes(k) && !lists.includes(k));
+    $("left").innerHTML = `<div class="stack"><div><h2>ปรับให้เป็นของเรา</h2><p><span class="lap">แก้ตรงนี้ ดูผลทางขวาได้ทันที</span><span class="mob">แก้เสร็จแล้ว กด ดูแอปของเรา ด้านล่าง</span></p></div>
+      <fieldset class="group"><legend>หน้าตา</legend><div class="two">${top.map(field).join("")}</div>
+        ${colors.length > 1 ? `<div class="f"><span class="lbl">ชุดสีสำเร็จ</span><div class="sets">${SETS.map((s, i) => `<button data-set="${i}" aria-label="ชุดสีที่ ${i + 1}" style="background:linear-gradient(115deg, ${s[0]} 58%, ${s[1]} 58%)"></button>`).join("")}</div></div>` : ""}
+        ${colors.length ? `<div class="two">${colors.map(field).join("")}</div>` : ""}</fieldset>
+      ${lists.length ? `<fieldset class="group"><legend>ข้อมูลข้างใน</legend>${lists.map(field).join("")}</fieldset>` : ""}
+      ${rest.length ? `<fieldset class="group"><legend>ข้อความและตัวเลข</legend>${rest.map(field).join("")}</fieldset>` : ""}
+      ${codeBox}<div class="row"><button class="btn main" data-go="4">พอใจแล้ว ไปเช็กก่อนปล่อย</button><button class="btn" data-go="3">อยากได้มากกว่านี้ ให้ AI ช่วย</button></div></div>`;
+    lists.forEach(checkLines); bindForm(colors);
+  }
+  $("code").value = S.html;
+  $("useCode").onclick = () => { const v = $("code").value; if (!v.trim()) return toast("ยังไม่มีโค้ดในช่องนี้"); useHTML(v, "แก้โค้ดเอง"); toast("ใช้โค้ดที่แก้แล้ว"); drawForm(); };
+  if ($("goFix")) $("goFix").onclick = () => { S.sub = "c"; go(3); };
+}
+function field(key) {
+  const v = config[key], id = "k" + Object.keys(formKeys).length; formKeys[key] = id;
+  const head = `<label for="${id}">${esc(key)}</label>${HELP[key] ? `<span class="hint">${esc(HELP[key])}</span>` : ""}`, at = `id="${id}" data-key="${esc(key)}"`;
+  if (isColor(v)) return `<div class="f">${head}<input type="color" ${at} value="${v}"></div>`;
+  if (typeof v === "number") return `<div class="f">${head}<input type="number" ${at} value="${v}" min="0" step="any"></div>`;
+  if (typeof v === "boolean") return `<div class="f row"><input type="checkbox" ${at} ${v ? "checked" : ""}>${head}</div>`;
+  if (typeof v === "string") return `<div class="f">${head}${v.length > 60 ? `<textarea ${at} rows="3">${esc(v)}</textarea>` : `<input type="text" ${at} value="${esc(v)}">`}</div>`;
+  if (Array.isArray(v) && v.every(x => typeof x !== "object")) return `<div class="f">${head}<textarea ${at} data-mark="${markOf(v.map(String))}" rows="${Math.min(12, v.length + 1)}">${esc(v.join("\n"))}</textarea><span class="warn" id="${id}w"></span></div>`;
+  if (Array.isArray(v)) return `<div class="f"><span class="lbl">${esc(key)}</span>${HELP[key] ? `<span class="hint">${esc(HELP[key])}</span>` : ""}<div class="stack" data-list="${esc(key)}">${v.map((o, i) => item(key, o, i)).join("")}</div><button class="btn small" data-add="${esc(key)}" style="justify-self:start;margin-top:8px">เพิ่มอีกข้อ</button></div>`;
+  return `<div class="f">${head}<textarea ${at} data-json="1" rows="5" class="code">${esc(JSON.stringify(v, null, 1))}</textarea></div>`;
+}
+function item(key, o, i) {   // ข้อมูลที่มีหลายช่อง เช่น คำถาม 1 ข้อ กับคำตอบ 4 บรรทัด
+  return `<div class="item"><div class="row"><b style="flex:1">ข้อ ${i + 1}</b><button class="btn small ghost" data-del="${esc(key)}" data-i="${i}">ลบ</button></div>${Object.keys(o).map(p => { const at = `data-key="${esc(key)}" data-i="${i}" data-part="${esc(p)}" aria-label="${esc(p)} ข้อ ${i + 1}"`;
+    return Array.isArray(o[p]) ? `<textarea ${at} rows="${Math.max(4, o[p].length)}">${esc(o[p].join("\n"))}</textarea>` : `<input type="${typeof o[p] === "number" ? "number" : "text"}" ${at} value="${esc(o[p])}">`; }).join("")}</div>`;
+}
+const linesOf = t => t.split("\n").map(s => s.trim()).filter(Boolean);
+function valueOf(el, old) {
+  if (el.dataset.json) { try { return JSON.parse(el.value); } catch (e) { return old; } }
+  if (el.type === "checkbox") return el.checked; if (el.type === "number") return el.value === "" ? old : Number(el.value);
+  if (Array.isArray(old)) return linesOf(el.value).map(s => typeof old[0] === "number" ? Number(s) || 0 : s); return el.value;
+}
+function checkLines(key) {
+  const el = $(formKeys[key]), w = $(formKeys[key] + "w"); if (!w) return;
+  const mark = el.dataset.mark, all = linesOf(el.value), bad = mark ? all.findIndex(l => l.split(mark).filter(s => s.trim()).length < 2) : -1;
+  w.textContent = !all.length ? "ยังว่างอยู่ ใส่อย่างน้อย 1 บรรทัด" : bad >= 0 ? `บรรทัดที่ ${bad + 1} ยังไม่มีเครื่องหมาย ${mark} คั่นให้ครบ: ${all[bad].slice(0, 40)}` : ""; w.previousElementSibling.style.borderColor = w.textContent ? "var(--gold)" : "";
+}
+function applyEdit(note) { S.html = writeConfig(S.html, config); S.checks = [false, false, false, false]; pending = note; clearTimeout(editTimer); editTimer = setTimeout(() => { showPreview(); editTimer = setTimeout(flushEdit, 1100); }, 260); }
+function flushEdit() { if (!pending) return; clearTimeout(editTimer); const note = pending; pending = ""; if (shown !== S.html) showPreview(); commit(note); const c = $("code"); if (c && document.activeElement !== c) c.value = S.html; }
+function bindForm(colors) {
+  $("left").oninput = e => {
+    const el = e.target, key = el.dataset.key; if (!key || !config || S.step !== 2) return;
+    if (el.dataset.part) { const o = config[key][el.dataset.i]; o[el.dataset.part] = valueOf(el, o[el.dataset.part]); } else { config[key] = valueOf(el, config[key]); if (el.dataset.mark !== undefined) checkLines(key); }
+    applyEdit("แก้ " + key);
+  };
+  $("left").onchange = e => { if (e.target.dataset.key) flushEdit(); };
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { SETS[b.dataset.set].forEach((c, i) => { if (colors[i]) { config[colors[i]] = c; $(formKeys[colors[i]]).value = c; } }); applyEdit("เปลี่ยนชุดสี"); flushEdit(); });
+  document.querySelectorAll("[data-add]").forEach(b => b.onclick = () => { const list = config[b.dataset.add], o = {}; Object.entries(list[0] || { "ถาม": "", "ตอบ": [] }).forEach(([k, v]) => o[k] = Array.isArray(v) ? v.map(l => typeof l === "string" && l.includes("=") ? "คำตอบใหม่ = " + l.split("=")[1].trim() : l) : typeof v === "number" ? 0 : k === "ถาม" ? "คำถามใหม่" : ""); list.push(o); applyEdit("เพิ่ม " + b.dataset.add); flushEdit(); keepScroll(drawForm); });
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { const list = config[b.dataset.del]; if (list.length < 2) return toast("ต้องเหลืออย่างน้อย 1 ข้อ"); list.splice(Number(b.dataset.i), 1); applyEdit("ลบ " + b.dataset.del + " ข้อ " + (Number(b.dataset.i) + 1)); flushEdit(); keepScroll(drawForm); });
+}
+function keepScroll(work) { const a = $("left").scrollTop, b = scrollY; work(); $("left").scrollTop = a; scrollTo(0, b); }
+
+// ---------------------------------------------------------------- ขั้น 3 ให้ AI ช่วย
+const IDEAS = [
+  { t: "ทายคำศัพท์", v: ["ศัพท์แป๊บเดียว", "ฝึกศัพท์อังกฤษก่อนสอบ", "นักเรียน ม.5", "สุ่มคำ มี 4 ตัวเลือก", "เฉลยทันทีที่ตอบ", "นับคะแนนและจำคะแนนสูงสุด", "สีสดใส ปุ่มใหญ่ กดง่าย"] },
+  { t: "คิดค่าขนม", v: ["เหลือกี่บาท", "ดูว่าเงินค่าขนมสัปดาห์นี้เหลือเท่าไหร่", "นักเรียนที่ได้ค่าขนมรายสัปดาห์", "ใส่เงินที่ได้และรายจ่าย", "บอกว่าใช้ได้อีกวันละกี่บาท", "มีแถบสีบอกว่าใกล้หมด", "สีเขียวสบายตา ตัวเลขใหญ่"] },
+  { t: "สุ่มเวรทำความสะอาด", v: ["วงล้อเวร", "สุ่มว่าใครทำเวรอะไร แบบไม่มีใครเถียง", "เพื่อนในห้องเรียน", "พิมพ์ชื่อเล่นและหน้าที่", "หมุนวงล้อแบบเคลื่อนไหว", "ไม่สุ่มคนเดิมซ้ำจนกว่าจะครบ", "สนุกเหมือนเกมโชว์"] },
+  { t: "ทบทวนก่อนสอบ", v: ["การ์ดจำแม่น", "ท่องสูตรและนิยามก่อนสอบ", "นักเรียนที่เตรียมสอบกลางภาค", "การ์ดพลิกดูคำตอบได้", "กดได้ว่า จำได้ หรือ ยังไม่ได้", "วนการ์ดที่ยังไม่ได้มาให้อีก", "โทนมืดสบายตา ตัวหนังสือใหญ่"] },
+  { t: "นับถอยหลังวันสำคัญ", v: ["อีกกี่วัน", "นับวันถึงวันสอบหรือวันเที่ยว", "นักเรียนที่ชอบวางแผน", "เพิ่มวันสำคัญได้หลายวัน", "เรียงวันที่ใกล้สุดไว้บนสุด", "บอกเป็นวันและสัปดาห์", "น่ารัก สีพาสเทล"] }];
+const PF = [["name", "ชื่อแอป", "สั้น จำง่าย"], ["help", "แอปนี้ช่วยอะไร", "ช่วยเรื่องอะไร ให้ใครสบายขึ้น"], ["who", "ผู้ใช้", "ใครจะได้ใช้"], ["f1", "ฟีเจอร์ 1 ขาดไม่ได้", "ถ้าไม่มีข้อนี้ แอปใช้ไม่ได้"], ["f2", "ฟีเจอร์ 2 ควรมี", "มีแล้วใช้ง่ายขึ้น"], ["f3", "ฟีเจอร์ 3 มีแล้วสนุก", "เช่น คะแนนสูงสุด เสียง โหมดมืด"], ["style", "สไตล์", "สี อารมณ์ ขนาดปุ่ม"]];
+function promptParts() {   // คืนข้อความเป็นชิ้น ๆ ชิ้นที่เป็น [ชื่อช่อง] คือส่วนที่เราเติมเอง
+  return ["ช่วยสร้างเว็บแอปในไฟล์ HTML ไฟล์เดียว\nชื่อแอป: ", ["name"], "\nแอปนี้ช่วย: ", ["help"], "\nผู้ใช้: ", ["who"], "\nฟีเจอร์ที่ต้องมี:\n1) ", ["f1"], "\n2) ", ["f2"], "\n3) ", ["f3"], "\nสไตล์: ", ["style"],
+    "\nข้อความเป็นภาษาไทย ใช้งานบนมือถือได้\n\nเงื่อนไข:\n- รวม CSS และ JavaScript ไว้ในไฟล์เดียว ไม่ใช้ไฟล์หรือ library จากเว็บอื่น\n- ปุ่มใหญ่ กดง่าย ทุกปุ่มทำงานจริง มีหน้าเริ่ม หน้าจบ และปุ่มเริ่มใหม่\n- ไม่ถามชื่อจริง เบอร์โทร หรือข้อมูลส่วนตัว\n- ถ้าเก็บข้อมูลด้วย localStorage ให้ใส่ไว้ใน try/catch\n- ท้ายหน้ามีข้อความว่า สร้างด้วย AI ช่วย\n- ตอบเป็นโค้ดทั้งไฟล์ในกล่องโค้ดเดียว เริ่มด้วย <!DOCTYPE html> และจบด้วย </html>"];
+}
+const promptText = () => promptParts().map(p => Array.isArray(p) ? S.prompt[p[0]].trim() || "(ยังไม่ได้เติม)" : p).join("");
+function drawPrompt() { $("promptText").innerHTML = promptParts().map(p => Array.isArray(p) ? (S.prompt[p[0]].trim() ? `<b>${esc(S.prompt[p[0]].trim())}</b>` : `<b class="empty">ยังไม่ได้เติม</b>`) : esc(p)).join(""); }
+function fixText() {
+  const f = S.fix, v = k => f[k].trim() || "(ยังไม่ได้เติม)";
+  return `ช่วยแก้เว็บแอปนี้ 1 เรื่อง\nกดอะไร: ${v("press")}\nเกิดอะไร: ${v("got")}\nอยากให้เป็นอย่างไร: ${v("want")}\n${lastError ? "ข้อความ error ที่แอปแจ้ง: " + lastError + "\n" : ""}\nกติกา:\n- แก้เฉพาะเรื่องนี้ ส่วนอื่นให้เหมือนเดิม\n${BLOCK.test(S.html) ? "- เก็บส่วน /*CONFIG-START*/ ถึง /*CONFIG-END*/ ไว้ และให้ข้างในเป็น JSON ที่ถูกต้อง\n" : ""}- ตอบเป็นโค้ดทั้งไฟล์ในกล่องโค้ดเดียว เริ่มด้วย <!DOCTYPE html> และจบด้วย </html>\n\nโค้ดตอนนี้:\n\`\`\`html\n${S.html.trim()}\n\`\`\``;
+}
+const ALLCODE = "โค้ดที่ส่งมาไม่ครบ ขอโค้ดเต็มทั้งไฟล์อีกครั้งในกล่องโค้ดเดียว เริ่มด้วย <!DOCTYPE html> และจบด้วย </html> ถ้ายาวเกินไป ให้ตัดส่วนที่ไม่จำเป็นออก";
+
+// ดึงโค้ดออกจากคำตอบของ AI: หาไฟล์เต็มก่อน แล้วค่อยหาในกล่องโค้ด
+function extractHTML(text) {
+  const last = re => { const m = text.match(re); return m && m[m.length - 1]; };
+  const whole = last(/<!doctype html[\s\S]*?<\/html\s*>/gi) || last(/<html[\s\S]*?<\/html\s*>/gi);
+  if (whole) return { kind: "full", html: tidy(whole) };
+  if (/<!doctype html|<html[\s>]/i.test(text)) return { kind: "cut" };
+  const boxes = [...text.matchAll(/```[a-z]*[ \t]*\r?\n([\s\S]*?)```/gi)].map(m => m[1]).filter(t => /<(body|div|main|section|script|style|h1|button|canvas|svg)[\s>]/i.test(t)).sort((a, b) => b.length - a.length);
+  const part = boxes[0] || (/^\s*<(body|div|main|section|style|h1)[\s>]/i.test(text) && /<\/\w+>\s*$/.test(text) ? text : "");
+  if (part) return { kind: "part", html: tidy(part.trim()) };
+  return { kind: "none" };
+}
+function tidy(html) {   // เติมส่วนที่ทำให้ภาษาไทยไม่เพี้ยนและพอดีจอมือถือ ถ้า AI ลืมใส่
+  if (!/<html[\s>]/i.test(html)) html = `<!DOCTYPE html>\n<html lang="th">\n<head>\n<title>แอปของฉัน</title>\n</head>\n<body>\n${html}\n</body>\n</html>`;
+  if (!/^\s*<!doctype/i.test(html)) html = "<!DOCTYPE html>\n" + html;
+  if (!/<head[^>]*>/i.test(html)) html = html.replace(/<html[^>]*>/i, m => m + "\n<head>\n</head>");
+  if (!/<meta[^>]+viewport/i.test(html)) html = html.replace(/<head[^>]*>/i, m => m + `\n<meta name="viewport" content="width=device-width, initial-scale=1">`);
+  if (!/<meta[^>]+charset/i.test(html)) html = html.replace(/<head[^>]*>/i, m => m + `\n<meta charset="utf-8">`);
+  return html.trim() + "\n";
+}
+async function copy(text, done) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+    const t = document.createElement("textarea"); t.value = text; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select(); try { ok = document.execCommand("copy"); } catch (e2) {} t.remove();
+  }
+  toast(ok ? done : "คัดลอกไม่ได้ ลากคลุมข้อความแล้วกด Ctrl กับ C");
+}
+function drawAsk() {
+  const tabs = `<div class="subs" role="group" aria-label="ทำทีละอย่าง"><button data-sub="a" aria-pressed="${S.sub === "a"}">ก เขียนคำสั่ง</button><button data-sub="b" aria-pressed="${S.sub === "b"}">ข วางคำตอบ</button><button data-sub="c" aria-pressed="${S.sub === "c"}">ค สั่งแก้</button></div>`;
+  if (S.sub === "a") {
+    $("left").innerHTML = `<div class="stack">${tabs}<div><h2>บอกไอเดียให้ชัด</h2><p>เติม 7 ช่องนี้ แล้วคำสั่งเต็ม ๆ จะเขียนให้เอง</p></div><div class="f"><span class="lbl">คิดไม่ออก ลองหยิบไอเดียไปแก้ต่อ</span><div class="chips">${IDEAS.map((x, i) => `<button data-idea="${i}">${esc(x.t)}</button>`).join("")}</div></div>
+      ${PF.map(([k, label, ph]) => `<div class="f"><label for="p_${k}">${label}</label><input type="text" id="p_${k}" data-p="${k}" value="${esc(S.prompt[k])}" placeholder="${ph}" maxlength="160"></div>`).join("")}</div>`;
+    document.querySelectorAll("[data-p]").forEach(el => el.oninput = () => { S.prompt[el.dataset.p] = el.value; drawPrompt(); autosave(); });
+    document.querySelectorAll("[data-idea]").forEach(b => b.onclick = () => { PF.forEach(([k], i) => { S.prompt[k] = IDEAS[b.dataset.idea].v[i]; $("p_" + k).value = S.prompt[k]; }); drawPrompt(); autosave(); });
+    drawPrompt();
+  } else if (S.sub === "b") {
+    $("left").innerHTML = `<div class="stack">${tabs}<div><h2>วางคำตอบของ AI</h2><p>คัดลอกคำตอบมาทั้งก้อนได้เลย เดี๋ยวหน้านี้แยกโค้ดให้เอง</p></div><textarea id="answer" class="code" rows="11" spellcheck="false" aria-label="คำตอบจาก AI" placeholder="${innerWidth <= 900 ? "แตะค้างตรงนี้ แล้วเลือก วาง" : "คลิกตรงนี้ แล้วกด Ctrl กับ V"}"></textarea><div id="found" role="status"></div><button class="btn main" id="useAnswer" disabled>ใส่ในแอป</button></div>`;
+    const look = () => {
+      const text = $("answer").value, r = extractHTML(text); $("useAnswer").disabled = !r.html;
+      $("found").innerHTML = !text.trim() ? "" : r.kind === "full" ? `<div class="note good"><b>เจอโค้ดครบทั้งไฟล์</b> ${r.html.split("\n").length} บรรทัด</div>` : r.kind === "part" ? `<div class="note gold"><b>เจอโค้ดบางส่วน</b> เติมโครงไฟล์ให้แล้ว ลองใส่ดูได้</div>`
+        : r.kind === "cut" ? `<div class="note bad"><b>โค้ดมาไม่ครบ</b> ยังไม่มีบรรทัดสุดท้าย บอก AI ให้ส่งใหม่ทั้งไฟล์<br><button class="btn small" id="copyAll" style="margin-top:8px">คัดลอกข้อความไปบอก AI</button></div>` : `<div class="note bad"><b>ยังไม่เจอโค้ด HTML</b> กดปุ่มคัดลอกที่มุมกล่องโค้ดใน Gemini แล้ววางใหม่</div>`;
+      if ($("copyAll")) $("copyAll").onclick = () => copy(ALLCODE, "คัดลอกแล้ว ไปวางใน Gemini");
+      return r;
+    };
+    $("answer").oninput = look;
+    $("useAnswer").onclick = () => {
+      const r = look(); if (!r.html) return; useHTML(r.html, "จาก AI", readConfig(r.html) ? S.app : "ai"); const n = S.versions[S.versions.length - 1].n;
+      $("answer").value = ""; $("useAnswer").disabled = true;
+      $("found").innerHTML = `<div class="note good stack"><div><b>เข้าแอปแล้ว เป็นเวอร์ชัน ${n}</b><br>ลองกดให้ครบทุกปุ่ม เจออะไรไม่ถูกใจ สั่งแก้ทีละเรื่อง</div><div class="row"><button class="btn small" id="thenFix">อยากแก้</button><button class="btn small lime" data-go="4">ชอบแล้ว ไปเช็ก</button></div></div>`;
+      $("thenFix").onclick = () => { S.sub = "c"; go(3); }; toast("แอปใหม่มาแล้ว");
+      if (innerWidth <= 900) setTimeout(() => setFull(true), 500);
+    };
+  } else {
+    if (!S.html) { $("left").innerHTML = `<div class="stack">${tabs}${needApp()}</div>`; bindSubs(); return; }
+    const FF = [["press", "1 กดอะไร", "เช่น กดปุ่มเริ่มแล้ว"], ["got", "2 เกิดอะไร", "เช่น ไม่มีอะไรเกิดขึ้น"], ["want", "3 อยากให้เป็นอย่างไร", "เช่น อยากให้คำถามแรกขึ้นมา"]];
+    $("left").innerHTML = `<div class="stack">${tabs}<div><h2>สั่งแก้ให้ตรงจุด</h2><p>เติม 3 ช่อง ทีละ 1 เรื่อง AI จะได้ไม่ต้องเดา</p></div>${FF.map(([k, label, ph]) => `<div class="f"><label for="x_${k}">${label}</label><input type="text" id="x_${k}" data-x="${k}" value="${esc(S.fix[k])}" placeholder="${ph}" maxlength="300"></div>`).join("")}
+      ${lastError ? `<div class="note bad"><b>แนบข้อความ error ให้ด้วย:</b> ${esc(lastError)}</div>` : ""}<div class="row"><button class="btn main" id="copyFix">คัดลอกคำสั่งแก้</button><a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">เปิด Gemini แท็บใหม่</a></div>
+      <p class="hint">มีโค้ดตอนนี้ ${S.html.split("\n").length} บรรทัดแนบไปด้วย ได้คำตอบแล้วกลับไปช่อง ข</p><div class="paper short" id="fixText" tabindex="0" aria-label="ข้อความเต็ม"></div></div>`;
+    const show = () => $("fixText").textContent = fixText(); show();
+    document.querySelectorAll("[data-x]").forEach(el => el.oninput = () => { S.fix[el.dataset.x] = el.value; show(); autosave(); });
+    $("copyFix").onclick = () => copy(fixText(), "คัดลอกแล้ว ไปวางใน Gemini");
+  }
+  bindSubs();
+}
+function bindSubs() { document.querySelectorAll("[data-sub]").forEach(b => b.onclick = () => { S.sub = b.dataset.sub; go(3); }); }
+
+// ---------------------------------------------------------------- ขั้น 4 เช็กก่อนปล่อย
+const CHECKS = ["กดครบทุกปุ่ม", "ไม่มีข้อมูลส่วนตัว", "ข้อมูลถูกต้อง", "บอกว่าใช้ AI ช่วย"];
+function findings() {   // ช่วยดูให้คร่าว ๆ แต่คนเช็กคือเรา
+  const h = S.html, phone = h.match(/(^|[^\d#.\w])0[689]\d[- ]?\d{3}[- ]?\d{4}(?!\d)/g) || [], id = h.match(/(^|[^\d.\w])\d[- ]?\d{4}[- ]?\d{5}[- ]?\d{2}[- ]?\d(?!\d)/g) || [], mail = h.match(/[\w.+-]+@[\w-]+\.[a-z]{2,}/gi) || [];
+  const web = [...new Set([...h.matchAll(/(?:src|href)\s*=\s*["'](https?:\/\/[^"']+)|url\(["']?(https?:\/\/[^"')]+)|import\s[^;]*["'](https?:\/\/[^"']+)/gi)].map(m => (m[1] || m[2] || m[3]).split("/")[2]))];
+  return { personal: [phone.length && "เลขคล้ายเบอร์โทร", id.length && "เลขคล้ายเลขบัตร", mail.length && "อีเมล"].filter(Boolean), web, credit: /AI\s*ช่วย|ใช้\s*AI/i.test(h) };
+}
+function hintsHTML() {
+  const f = findings();
+  return [lastError ? `<span class="warn">แอปเคยสะดุด 1 ครั้ง ลองกดซ้ำอีกที</span>` : clicks ? `กดในเวอร์ชันนี้ไปแล้ว ${clicks} ครั้ง ลองกดผิด ๆ ดูด้วย` : `<span class="warn">ยังไม่ได้ลองกดในเวอร์ชันนี้เลย</span>`,
+    f.personal.length ? `<span class="warn">เจอ${esc(f.personal.join(" และ"))}ในโค้ด ลบออกก่อนนะ</span>` : "ดูให้แน่ว่าไม่มีชื่อจริง เบอร์โทร ที่อยู่ หรือรูปเพื่อนที่ยังไม่ได้ขอ", "ดูทีละข้อ: มีแหล่งที่มาจริงไหม อีกแหล่งพูดตรงกันไหม สมเหตุสมผลไหม",
+    f.credit ? "เจอข้อความบอกเครดิต AI ในแอปแล้ว" : `<span class="warn">ยังไม่เจอข้อความนี้ในแอป</span> <button class="btn small" id="addCredit">เติมให้</button>`];
+}
+function drawHints() { if (S.step !== 4 || !$("hint0")) return; hintsHTML().forEach((h, i) => $("hint" + i).innerHTML = h); if ($("addCredit")) $("addCredit").onclick = addCredit; }
+function fileName() { return (appTitle().normalize("NFC").replace(/[\\/:*?"<>|\u0000-\u001f]+/g, " ").replace(/\s+/g, "-").replace(/^[-.]+|[-.]+$/g, "").slice(0, 60) || "my-app") + ".html"; }
+function addCredit(e) {
+  e.preventDefault(); const line = `<p style="text-align:center;padding:14px;font-size:15px">สร้างด้วย AI ช่วย</p>\n`;
+  const at = S.html.toLowerCase().lastIndexOf("</body>"); useHTML(at >= 0 ? S.html.slice(0, at) + line + S.html.slice(at) : S.html + line, "เติมเครดิต AI"); toast("เติมให้แล้ว อยู่ท้ายแอป"); drawCheck();
+}
+function drawCheck() {
+  if (!S.html) return $("left").innerHTML = needApp();
+  const f = findings();
+  $("left").innerHTML = `<div class="stack"><div><h2>เช็ก 4 ข้อก่อนปล่อยแอป</h2><p>คนกดติ๊กคือเรา ไม่ใช่ AI ลองเองให้ครบก่อน</p></div>` +
+    CHECKS.map((c, i) => `<label class="check"><input type="checkbox" data-check="${i}" ${S.checks[i] ? "checked" : ""}><span><h3>${c}</h3><span class="hint" id="hint${i}"></span></span></label>`).join("") +
+    (f.web.length ? `<div class="note gold"><b>แอปนี้เรียกของจากเว็บอื่น:</b> ${esc(f.web.join(", "))} ถ้าไม่มีเน็ต บางส่วนอาจไม่ขึ้น</div>` : "") +
+    `<button class="btn main" id="download" style="min-height:64px;font-size:21px"></button><p class="hint">ชื่อไฟล์: <b>${esc(fileName())}</b> เปิดได้ด้วยการดับเบิลคลิก ไม่ต้องใช้เน็ต</p><div id="after"></div></div>`;
+  document.querySelectorAll("[data-check]").forEach(b => b.onchange = () => { S.checks[b.dataset.check] = b.checked; lock(); autosave(); });
+  $("download").onclick = download; lock(); drawHints();
+}
+function lock() { const n = S.checks.filter(Boolean).length, b = $("download"); b.disabled = n < 4; b.textContent = n < 4 ? "เช็กอีก " + (4 - n) + " ข้อ แล้วดาวน์โหลดได้" : "ดาวน์โหลดแอปของเรา"; b.classList.toggle("ready", n === 4); }
+function download() {
+  if (!S.checks.every(Boolean)) return;
+  const url = URL.createObjectURL(new Blob([tidy(S.html)], { type: "text/html;charset=utf-8" })), a = document.createElement("a");
+  a.href = url; a.download = fileName(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+  $("after").innerHTML = `<div class="note good row" style="flex-wrap:nowrap"><img src="${BOT.sure}" alt="" width="84"><div><h3>แอปแรกของเราออกมาแล้ว</h3>ไฟล์อยู่ในโฟลเดอร์ Downloads ดับเบิลคลิกเปิด แล้วให้เพื่อนลองเล่น 1 คน</div></div>`;
+  $("after").scrollIntoView({ block: "nearest" });
+}
+
+// ---------------------------------------------------------------- ปุ่มที่อยู่ตลอด
+document.querySelectorAll("[data-step]").forEach(b => b.onclick = () => go(Number(b.dataset.step)));
+document.querySelectorAll("[data-device]").forEach(b => b.onclick = () => { S.device = b.dataset.device; fit(); autosave(); });
+$("replay").onclick = showPreview; $("full").onclick = () => setFull(!$("right").classList.contains("full"));
+$("openHistory").onclick = $("dockHistory").onclick = openHistory; $("dockView").onclick = () => { flushEdit(); setFull(true); };
+$("toApp").onclick = () => { if (innerWidth <= 900) return setFull(true); showApp = true; panes(); fit(); }; $("toPaper").onclick = () => { setFull(false); showApp = false; panes(); };
+$("copyPrompt").onclick = () => { const miss = PF.filter(([k]) => !S.prompt[k].trim()).length; copy(promptText(), miss ? "คัดลอกแล้ว แต่ยังมี " + miss + " ช่องที่ว่าง" : "คัดลอกแล้ว ไปวางใน Gemini"); };
+document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (!$("history").hidden) closeHistory(); else if ($("right").classList.contains("full")) setFull(false); });
+let sure = 0;
+$("restart").onclick = () => {   // กด 2 ครั้งถึงจะล้าง กันมือลั่น
+  if (Date.now() - sure > 4000) { sure = Date.now(); $("restart").textContent = "กดอีกครั้งเพื่อล้าง"; setTimeout(() => $("restart").textContent = "เริ่มงานใหม่", 4000); return; }
+  sure = 0; clearTimeout(editTimer); pending = ""; S = FRESH(); try { localStorage.removeItem(KEY); } catch (e) {} $("restart").textContent = "เริ่มงานใหม่"; showPreview(); go(1); toast("เริ่มใหม่แล้ว");
+};
+addEventListener("pagehide", () => { flushEdit(); autosave(); });
+
+// ---------------------------------------------------------------- เปิดหน้า: เอางานล่าสุดกลับมา
+try { const old = JSON.parse(localStorage.getItem(KEY)); if (old && old.versions) { S = { ...FRESH(), ...old }; if (S.html) toast("เอางานล่าสุดกลับมาให้แล้ว"); } } catch (e) {}
+showApp = S.step !== 3 || S.sub !== "a"; showPreview(); draw();
+</script>
+</body>
+</html>

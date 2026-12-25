@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปลูกสมาธิ</title>
+<style>
+/* หน้าตาแบบสวนเงียบ ๆ กลางวันเป็นสีอ่อน โหมดมืดเป็นคืนเดือนหงาย */
+:root { --main: #1F7A4D; --second: #FFB347; --onMain: #FFFFFF; --onSecond: #17301F;
+  --sky1: #CDEBFF; --sky2: #FDF7E3; --ink: #17301F; --soft: #40604D; --leaf: var(--main); --box: rgba(255,255,255,.82); --hill: #8FCB9B; --hill2: #6DB582; }
+body.dark { --sky1: #0B1836; --sky2: #24365F; --ink: #EFF7F0; --soft: #BDD3C6; --box: rgba(255,255,255,.13); --hill: #1F4A46; --hill2: #163938; --leaf: #57C98A; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; color: var(--ink); background: linear-gradient(var(--sky1), var(--sky2) 80%) fixed;
+  font: 18px/1.6 Anuphan, "Leelawadee UI", "Noto Sans Thai", Thonburi, Tahoma, sans-serif; }
+button { font: inherit; font-weight: 700; color: var(--ink); background: var(--box); border: 0; border-radius: 40px; min-height: 50px; padding: 8px 22px; cursor: pointer; }
+@media (hover: hover) { button:hover { box-shadow: inset 0 0 0 3px var(--leaf); } }
+button:focus-visible { outline: 4px solid var(--second); outline-offset: 3px; }
+.go { background: var(--main); color: var(--onMain); font-size: 22px; min-height: 64px; padding: 8px 40px; }
+.top { display: flex; gap: 10px; align-items: center; padding: 14px 20px; }
+.top b { flex: 1; font-size: 19px; } .top button { min-height: 44px; font-size: 16px; padding: 4px 16px; }
+main { flex: 1; width: min(1060px, 100%); margin: 0 auto; padding: 0 18px 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: center; }
+footer { text-align: center; padding: 12px; color: var(--soft); font-size: 15px; }
+h1 { font-size: clamp(44px, 9vw, 80px); line-height: 1.3; font-weight: 800; }
+.panel { display: grid; gap: 16px; justify-items: start; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.on { background: var(--second); color: var(--onSecond); }
+.time { font-size: clamp(84px, 21vw, 148px); font-weight: 300; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.tag { background: var(--second); color: var(--onSecond); border-radius: 30px; padding: 4px 18px; font-weight: 700; }
+.dots i { display: inline-block; width: 20px; height: 20px; border-radius: 50%; margin-right: 8px; border: 3px solid var(--leaf); } .dots .full { background: var(--leaf); }
+.small { font-size: 16px; color: var(--soft); } label { display: flex; gap: 10px; align-items: center; cursor: pointer; min-height: 44px; } input { width: 24px; height: 24px; accent-color: var(--main); }
+body.dark .sun { fill: #FFF3CF; } .star { fill: #FFF3CF; opacity: 0; } body.dark .star { opacity: .8; }
+/* ภาพสวน ตัวแปร --p คือเวลาที่ผ่านไป จาก 0 ถึง 1 */
+.scene { width: 100%; max-height: 62vh; border-radius: 40px; overflow: hidden; display: block; --p: 0; }
+.sun { fill: var(--second); transform-origin: 250px 430px; transform: rotate(calc(-62deg + 124deg * var(--p))); transition: transform 1s linear; }
+.stem { fill: none; stroke: var(--leaf); stroke-width: 13; stroke-linecap: round; stroke-dasharray: 260; stroke-dashoffset: calc(250 - 250 * var(--p)); transition: stroke-dashoffset 1s linear; }
+.grow { transform-box: fill-box; transform: scale(clamp(0, (var(--p) - var(--at)) * 6, 1)); transition: transform 1s linear; }
+.sway { transform-origin: 250px 380px; animation: sway 4s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+@media (max-width: 760px) { main { grid-template-columns: 1fr; gap: 14px; align-content: center; } .scene { max-height: 36vh; order: -1; } .panel { justify-items: center; text-align: center; } .row { justify-content: center; } }
+@media (max-width: 480px) { .top b { font-size: 17px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top"><b id="name"></b><button id="sound"></button><button id="dark"></button></header>
+<main id="app"></main>
+<footer id="foot"></footer>
+
+<script>
+/*CONFIG-START*/const CONFIG = {
+  "ชื่อแอป": "ปลูกสมาธิ",
+  "ผู้สร้าง": "ชื่อผู้สร้าง",
+  "สีหลัก": "#1F7A4D",
+  "สีรอง": "#FFB347",
+  "คำโปรย": "ตั้งใจ 1 รอบ ได้ต้นไม้ 1 ต้น มาทำสวนให้เต็มกัน",
+  "ปุ่มเริ่ม": "เริ่มปลูก",
+  "นาทีตั้งใจ": 25,
+  "นาทีพัก": 5,
+  "จำนวนรอบ": 4,
+  "จะทำอะไร": [
+    "อ่านฟิสิกส์",
+    "ทำโจทย์เลข",
+    "ท่องศัพท์",
+    "ทำการบ้าน"
+  ],
+  "คำพูดตอนพัก": [
+    "ลุกเดินสักนิด",
+    "จิบน้ำสักแก้ว",
+    "มองไกล ๆ พักสายตา",
+    "ยืดแขน ยืดหลัง"
+  ],
+  "คำชมตอนจบ": "วันนี้ทำได้ดีแล้ว พักให้เต็มที่นะ"
+};/*CONFIG-END*/
+
+// ---------- ตัวช่วยเล็ก ๆ ----------
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");   // ให้ข้อความเป็นข้อความ ไม่กลายเป็นโค้ด
+const box = CONFIG["ชื่อแอป"] + "-";   // ชื่อช่องเก็บข้อมูลในเครื่อง
+const save = (key, value) => { try { localStorage.setItem(box + key, JSON.stringify(value)); } catch (e) {} };
+const load = (key, normal) => { try { return JSON.parse(localStorage.getItem(box + key)) ?? normal; } catch (e) { return normal; } };
+const number = (key, normal) => Math.max(1, Number(CONFIG[key]) || normal);
+function textOn(hex) {   // เลือกตัวหนังสือสีเข้มหรือสีขาว ให้อ่านออกบนสีที่เราตั้ง
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  return r * 0.3 + g * 0.59 + b * 0.11 > 145 ? "#17301F" : "#FFFFFF";
+}
+
+// ---------- ข้อมูล ----------
+const FOCUS = number("นาทีตั้งใจ", 25), REST = number("นาทีพัก", 5), ROUNDS = Math.min(12, number("จำนวนรอบ", 4));
+let garden = load("garden", { trees: 0, minutes: 0 });   // ต้นไม้และนาทีที่สะสมมาทั้งหมด
+let task = CONFIG["จะทำอะไร"][0] || "อ่านหนังสือ", fast = false, soundOn = false, audio = null, ticking = null;
+let now = { trees: 0, minutes: 0, round: 1, rest: false, total: 0, left: 0, endAt: 0, running: false };
+
+const stars = [[60, 70], [130, 130], [210, 50], [330, 150], [440, 60], [470, 170], [40, 200]].map(([x, y]) => `<circle class="star" cx="${x}" cy="${y}" r="3"/>`).join("");
+
+// ---------- ภาพสวน 1 ต้น โตตามเวลา ----------
+function scene() {
+  const leaves = [[0.15, 352, 1], [0.3, 318, -1], [0.45, 284, 1], [0.6, 250, -1], [0.72, 222, 1]].map(([at, y, side]) =>
+    `<path class="grow" style="--at:${at};transform-origin:${side > 0 ? "0%" : "100%"} 100%" d="M250 ${y} q${side * 22} -46 ${side * 78} -40 q${side * -10} 44 ${side * -78} 40Z" fill="var(--leaf)"/>`).join("");
+  const flower = [0, 60, 120, 180, 240, 300].map(a => `<ellipse cx="250" cy="122" rx="15" ry="27" fill="#FF8FA3" transform="rotate(${a} 250 150)"/>`).join("");
+  return `<svg class="scene" id="scene" viewBox="0 0 500 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="ต้นไม้ที่โตตามเวลา"><rect width="500" height="460" fill="var(--sky1)"/>${stars}
+    <circle class="sun" cx="250" cy="62" r="36"/><path d="M0 330 Q130 268 270 326 T500 296 V460 H0Z" fill="var(--hill)"/><path d="M0 392 Q160 344 330 388 T500 372 V460 H0Z" fill="var(--hill2)"/>
+    <g class="sway"><path class="stem" d="M250 392 Q238 320 252 262 T250 150"/>${leaves}<g class="grow" style="--at:.82;transform-origin:50% 50%">${flower}<circle cx="250" cy="150" r="17" fill="var(--second)"/></g></g>
+    <path d="M206 384 H294 L282 442 H218Z" fill="#C8693C"/><rect x="198" y="372" width="104" height="22" rx="6" fill="#DD7F4F"/></svg>`;
+}
+
+// ---------- หน้าเริ่ม ----------
+function showStart() {
+  clearInterval(ticking); document.title = CONFIG["ชื่อแอป"];
+  now = { ...now, trees: 0, minutes: 0, round: 1, rest: false, running: false };
+  $("app").innerHTML = `<div class="panel"><h1>${esc(CONFIG["ชื่อแอป"])}</h1><p>${esc(CONFIG["คำโปรย"])}</p>
+    <div class="row">${CONFIG["จะทำอะไร"].map(t => `<button data-task="${esc(t)}" class="${t === task ? "on" : ""}">${esc(t)}</button>`).join("")}</div>
+    <button class="go" id="start">${esc(CONFIG["ปุ่มเริ่ม"])}</button>
+    <p>ตั้งใจ ${FOCUS} นาที พัก ${REST} นาที รวม ${ROUNDS} รอบ</p>
+    <label class="small"><input type="checkbox" id="fast" ${fast ? "checked" : ""}> โหมดสาธิต 1 นาทีเหลือ 1 วินาที</label>
+    ${garden.trees ? `<p class="small">สวนของเรามี ${garden.trees} ต้น ตั้งใจมาแล้ว ${garden.minutes} นาที</p>` : ""}</div>${scene()}`;
+  $("scene").style.setProperty("--p", 0.62);
+  document.querySelectorAll("[data-task]").forEach(b => b.onclick = () => { task = b.dataset.task; showStart(); });
+  $("fast").onchange = e => fast = e.target.checked;
+  $("start").onclick = () => { startPart(false); beep(523); };
+}
+
+// ---------- เริ่มช่วงตั้งใจ หรือช่วงพัก ----------
+function startPart(rest) {
+  now.rest = rest; now.total = (rest ? REST : FOCUS) * (fast ? 1 : 60);   // เวลาเป็นวินาที
+  now.left = now.total; now.endAt = Date.now() + now.total * 1000; now.running = true;
+  const words = CONFIG["คำพูดตอนพัก"];
+  $("app").innerHTML = `<div class="panel"><span class="tag">${rest ? "ช่วงพัก" : "รอบที่ " + now.round + " จาก " + ROUNDS}</span>
+    <div class="time" id="time" role="timer"></div><h2>${esc(rest ? words[(now.round - 1) % words.length] || "พักก่อน" : task)}</h2>
+    <div class="dots" aria-label="ได้ต้นไม้แล้ว ${now.trees} ต้น">${Array.from({ length: ROUNDS }, (_, i) => `<i class="${i < now.trees ? "full" : ""}"></i>`).join("")}</div>
+    <div class="row"><button class="go" id="pause">หยุดก่อน</button><button id="skip">${rest ? "ข้ามพัก" : "ข้ามรอบนี้"}</button><button id="stop">จบวันนี้</button></div></div>${scene()}`;
+  $("pause").onclick = pause; $("stop").onclick = showEnd;
+  $("skip").onclick = () => rest ? nextRound() : now.round >= ROUNDS ? showEnd() : (now.round++, startPart(false));
+  clearInterval(ticking); ticking = setInterval(tick, 200); tick();
+}
+function pause() {
+  now.running = !now.running;
+  if (now.running) now.endAt = Date.now() + now.left * 1000;
+  $("pause").textContent = now.running ? "หยุดก่อน" : "ทำต่อ";
+}
+
+// ---------- เดินเวลา: ดูจากนาฬิกาจริง สลับแท็บแล้วเวลาก็ไม่เพี้ยน ----------
+function tick() {
+  if (now.running) now.left = Math.max(0, (now.endAt - Date.now()) / 1000);
+  const s = Math.ceil(fast ? now.left * 60 : now.left), text = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  $("time").textContent = text; document.title = text + " " + CONFIG["ชื่อแอป"];
+  $("scene").style.setProperty("--p", now.rest ? 1 : 1 - now.left / now.total);
+  if (now.left > 0) return;
+  clearInterval(ticking); beep(659); setTimeout(beep, 220, 880);
+  if (now.rest) return nextRound();
+  now.trees++; now.minutes += FOCUS;   // ตั้งใจครบรอบ ได้ต้นไม้เพิ่ม
+  garden = { trees: garden.trees + 1, minutes: garden.minutes + FOCUS }; save("garden", garden);
+  now.round >= ROUNDS ? showEnd() : startPart(true);
+}
+function nextRound() { now.round++; startPart(false); }
+
+// ---------- หน้าจบ: สวนที่ปลูกได้วันนี้ ----------
+function showEnd() {
+  clearInterval(ticking); document.title = CONFIG["ชื่อแอป"];
+  const trees = Array.from({ length: now.trees }, (_, i) => { const x = (i + 0.5) * 500 / now.trees, y = 350 + (i % 2) * 34;
+    return `<path d="M${x} ${y} v-56" stroke="#8A5A3B" stroke-width="10"/><circle cx="${x}" cy="${y - 82}" r="${i % 2 ? 40 : 34}" fill="var(--leaf)"/><circle cx="${x + 12}" cy="${y - 92}" r="7" fill="var(--second)"/>`; }).join("");
+  $("app").innerHTML = `<div class="panel"><span class="tag">สวนของวันนี้</span><h1>${now.trees ? now.trees + " ต้น" : "ยังไม่มีต้นไม้"}</h1>
+    <p>${now.trees ? "ตั้งใจไป " + now.minutes + " นาที<br>" + esc(CONFIG["คำชมตอนจบ"]) : "ลองใหม่ได้เสมอ เริ่มจากรอบสั้น ๆ ก็ได้"}</p>
+    <p class="small">สะสมทั้งหมด ${garden.trees} ต้น ${garden.minutes} นาที</p><div class="row"><button class="go" id="again">ปลูกอีกครั้ง</button></div></div>
+    <svg class="scene" viewBox="0 0 500 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="500" height="460" fill="var(--sky1)"/>${stars}<circle class="sun" style="transform:none" cx="390" cy="90" r="40"/><path d="M0 310 Q130 262 270 306 T500 286 V460 H0Z" fill="var(--hill)"/><path d="M0 372 Q160 334 330 368 T500 352 V460 H0Z" fill="var(--hill2)"/>${trees}</svg>`;
+  $("again").onclick = showStart;
+}
+
+// ---------- เสียงและโหมดมืด ----------
+function beep(tone) {
+  if (!soundOn) return;
+  audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.frequency.value = tone; g.gain.setValueAtTime(0.18, audio.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.6);
+  o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + 0.6);
+}
+function showSound() { $("sound").textContent = soundOn ? "เสียง: เปิด" : "เสียง: ปิด"; }
+function setDark(on) { document.body.classList.toggle("dark", on); $("dark").textContent = on ? "โหมดสว่าง" : "โหมดมืด"; save("dark", on); }
+$("sound").onclick = () => { soundOn = !soundOn; showSound(); beep(523); };
+$("dark").onclick = () => setDark(!document.body.classList.contains("dark"));
+
+// ---------- เปิดแอป ----------
+$("name").textContent = CONFIG["ชื่อแอป"];
+$("foot").textContent = "สร้างด้วย AI ช่วย: " + CONFIG["ผู้สร้าง"];
+const css = document.documentElement.style;
+css.setProperty("--main", CONFIG["สีหลัก"]); css.setProperty("--onMain", textOn(CONFIG["สีหลัก"]));
+css.setProperty("--second", CONFIG["สีรอง"]); css.setProperty("--onSecond", textOn(CONFIG["สีรอง"]));
+setDark(load("dark", false)); showSound(); showStart();
+</script>
+</body>
+</html>
