@@ -32,7 +32,7 @@ button { cursor: pointer; border: 0; background: none; padding: 0; text-align: i
 p, h1, h2, h3 { margin: 0; }
 svg { display: block; }
 .hl { color: var(--gold); font-weight: inherit; }
-.ph { display: inline-block; }
+.ph { display: inline-block; } .ph .hl { white-space: nowrap; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .cyan { --c: var(--cyan); } .violet { --c: var(--violet); } .pink { --c: var(--pink); } .gold { --c: var(--gold); } .lime { --c: var(--lime); } .red { --c: var(--red); }
 
@@ -301,7 +301,7 @@ body:not([data-view="round"]) .only-round { display: none; }
   html { font-size: min(calc(100vw / 62), 11px); }
   body { height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; }
   #main { padding: 2.4rem 2.4rem 3rem; } #dock { position: sticky; bottom: 0; padding: 1.2rem 1.6rem 1.4rem; background: rgba(7,10,36,0.96); border-top: 0.2rem solid #2A3380; }
-  .hd { flex-wrap: wrap; gap: 1.2rem; min-height: 0; } .hd > div { gap: 1.4rem; } .hd > div:last-child { width: 100%; justify-content: space-between; } .how { white-space: normal; border-radius: 2rem; font-size: 2.5rem; padding: 0.9rem 2rem; }
+  .hd { flex-wrap: wrap; gap: 1.2rem; min-height: 0; } .hd > div { gap: 1.2rem 1.4rem; flex-wrap: wrap; } .hd > div:last-child { flex-wrap: nowrap; } .tag { font-size: 3rem; padding: 0.6rem 2.2rem; } .dots { gap: 0.8rem; } .x2 { font-size: 2.5rem; padding: 0.4rem 1.6rem; } .hd > div:last-child { width: 100%; justify-content: space-between; } .how { white-space: normal; border-radius: 2rem; font-size: 2.5rem; padding: 0.9rem 2rem; }
   .title, .fact .title, .sit .title { font-size: 4rem; } .title br { display: none; }
   .ring { width: 8.6rem; height: 8.6rem; } .ring b { font-size: 4rem; } .ring.up b { font-size: 2.1rem; }
   .big { font-size: 2.9rem; } .bubble { font-size: 2.9rem; padding: 1.4rem 2.4rem; } .say .bot, .because .bot { height: 12rem; }
@@ -310,7 +310,7 @@ body:not([data-view="round"]) .only-round { display: none; }
   .who { grid-template-columns: 1fr 1fr; gap: 1.6rem; } .quote { grid-column: 1 / -1; grid-row: 1; padding: 2.4rem 1.6rem; min-height: 32rem; } .quote .words { font-size: 3.3rem; } .quote .words.xl { font-size: 5rem; } .side .art { height: 11rem; } .side h3 { font-size: 4.6rem; } .side p { font-size: 2.6rem; } .low { min-height: 0; } .verdict { flex-direction: column; align-items: flex-start; gap: 1rem; } .verdict h3 { font-size: 3.8rem; } .card { padding: 1.8rem 2.2rem; }
   .start { font-size: 4.6rem; } .slot { min-width: 22rem; } .bar { grid-template-columns: 5rem 17rem minmax(0, 1fr) 9.6rem; min-height: 6.6rem; gap: 1.2rem; padding-right: 1.4rem; } .bar .w { font-size: 2.8rem; } .bar .v { font-size: 3rem; } .bar .n { font-size: 3rem; } .bar .track { height: 2.4rem; } .bar::after { left: 5rem; } .foot2 .after { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
   .fact { grid-template-columns: 1fr; gap: 1.6rem; padding: 2.4rem; } .fact .art svg { height: 20rem; } .stamp { font-size: 4.4rem; top: -1.6rem; right: 1.4rem; } .stamp svg { width: 5rem; height: 5rem; } .two { grid-template-columns: 1fr; gap: 1.4rem; } .pick { font-size: 3.6rem; gap: 1.2rem; padding: 1.4rem; flex-direction: column; } .pick small { font-size: 2.4rem; } .pick svg { width: 6rem; height: 6rem; }
-  .lightwrap { grid-template-columns: 1fr; gap: 1.6rem; } .lamps { grid-template-rows: none; grid-template-columns: repeat(3, 1fr); padding: 0.8rem 1.6rem; } .lamp { width: 8.4rem; } .sit { padding: 2.2rem; } .sit .art { flex: none; height: 13rem; } .lname { font-size: 3.6rem; right: 1.2rem; top: 1.2rem; }
+  .lightwrap { grid-template-columns: 1fr; gap: 1.6rem; } .lamps { grid-template-rows: none; grid-template-columns: repeat(3, 1fr); padding: 0.8rem 1.6rem; } .lamp { width: 8.4rem; } .sit { padding: 2.2rem; } .sit .art { flex: none; height: 13rem; } .lname { font-size: 3.4rem; position: static; }
   .qhead { min-height: 0; } .paper { font-size: 2.8rem; } .opts { grid-template-columns: 1fr; gap: 1.2rem; } .opt { min-height: 9rem; gap: 1.8rem; padding: 1.2rem 1.8rem; } .opt .l { width: 6rem; height: 6rem; font-size: 3.6rem; border-radius: 1.6rem; } .opt .t { font-size: 2.9rem; } .opt .mk { width: 5.6rem; height: 5.6rem; margin-top: -2.8rem; right: 1.4rem; } .scr[data-phase="2"] .opt.ok, .scr[data-phase="2"] .opt.miss { padding-right: 8.4rem; }
   .because { align-items: flex-end; gap: 1.4rem; }
   .scoreh .logo, .podh .logo { font-size: 5.4rem; } .scoreh .bot { height: 11rem; } .rows { grid-auto-rows: minmax(7.4rem, auto); align-content: start; } .row { grid-template-columns: 6rem 19rem minmax(0, 1fr) 7rem; gap: 1.2rem; padding-right: 1.4rem; } .row .w { font-size: 2.9rem; } .row .v { font-size: 4.4rem; } .row .n { font-size: 3.6rem; min-height: 7rem; } .row .track i { height: 2.6rem; }
@@ -318,6 +318,19 @@ body:not([data-view="round"]) .only-round { display: none; }
   .teams { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; } .tm { height: 6.2rem; border-radius: 1.4rem; } .tm .n { width: 3.8rem; font-size: 2.6rem; } .tm .w { font-size: 2.1rem; } .tm .v { font-size: 3rem; } .tm .plus { gap: 0.8rem; padding-right: 0.6rem; } .tm .minus { width: 3.6rem; }
   .ctl { flex-wrap: wrap; gap: 0.6rem; justify-content: center; } .ctl .keys, .cb:not(.go):not(.arrow) kbd { display: none; } .cb { font-size: 2.4rem; padding: 0.9rem 1.3rem; background: #1B2258; } .cb.arrow .lb { display: none; } .cb.go { flex: 1 1 26rem; justify-content: center; font-size: 3rem; } .cb.go kbd { display: none; }
   .fly b { font-size: 9rem; } .fly span { font-size: 2.8rem; } .names2 { grid-template-columns: 1fr; } .box { padding: 2.4rem; } .box h2 { font-size: 3.8rem; }
+}
+@media (max-aspect-ratio: 1/1) { .teams.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* มือถือแนวนอน: แถบล่างเตี้ย จอเหลือให้คำถาม */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  html { font-size: calc(100vw / 130); }
+  #main { padding: 1.6rem 3rem 2.4rem; } #dock { padding: 0.8rem 3rem 1rem; gap: 0.8rem; }
+  .teams { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(0, 1fr); } .tm { height: 5rem; } .tm .v { font-size: 2.8rem; }
+  .ctl { flex-wrap: nowrap; } .cb { padding: 0.5rem 1.2rem; } .cb.go { flex: 1 1 auto; font-size: 2.7rem; }
+  .hd { flex-wrap: nowrap; } .hd > div:last-child { width: auto; }
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .mside { width: auto; flex-direction: column; }
+  .who { grid-template-columns: 24rem minmax(0, 1fr) 24rem; } .quote { grid-column: auto; grid-row: auto; min-height: 0; }
+  .opts { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr 1fr; } .fact { grid-template-columns: 30rem 1fr; }
+  .pod { min-height: 44rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; }
@@ -343,17 +356,17 @@ body:not([data-view="round"]) .only-round { display: none; }
 /* G2: คำถัดไป 5 อันดับแรกของแต่ละประโยค [คำ, เปอร์เซ็นต์] เรียงมากไปน้อย */
 /*NEXT-START*/
 const NEXT = [
-  { start: "วันนี้ร้อนมาก อยากกิน", words: [["ไอศกรีม", 54], ["น้ำแข็งไส", 26], ["แตงโม", 11], ["ชานมไข่มุก", 6], ["หมูกระทะ", 3]] },
-  { start: "กรุงเทพเป็นเมืองหลวงของ", words: [["ประเทศไทย", 72], ["ไทย", 22], ["ประเทศ", 3], ["เรา", 2], ["สยาม", 1]] },
-  { start: "แม่บอกให้รีบกลับ", words: [["บ้าน", 91], ["มา", 4], ["ก่อน", 3], ["ไป", 1], ["ห้อง", 1]] },
-  { start: "ฝนตกหนัก อย่าลืมพก", words: [["ร่ม", 88], ["เสื้อกันฝน", 7], ["ผ้าเช็ดตัว", 2], ["เสื้อหนาว", 2], ["ถุงพลาสติก", 1]] },
-  { start: "เก็บเงินไว้ซื้อ", words: [["บ้าน", 28], ["รถ", 22], ["โทรศัพท์", 17], ["ของเล่น", 12], ["คอมพิวเตอร์", 8]] },
-  { start: "การบ้านเสร็จแล้ว ขอไปเล่น", words: [["เกม", 58], ["บอล", 17], ["กับเพื่อน", 10], ["ข้างนอก", 7], ["น้ำ", 3]] },
-  { start: "เมื่อคืนนอนดึกเพราะ", words: [["ดูซีรีส์", 24], ["ทำการบ้าน", 21], ["เล่นเกม", 19], ["อ่านหนังสือ", 14], ["นอนไม่หลับ", 9]] },
-  { start: "โตขึ้นอยากเป็น", words: [["หมอ", 29], ["ครู", 18], ["นักบิน", 12], ["วิศวกร", 11], ["นักร้อง", 7]] }
+  { start: "วันนี้ร้อนมาก อยากกิน", words: [["น้ำเย็น", 19.5], ["ของ", 14.2], ["ข้าวเย็น", 11.4], ["อะไร", 10.1], ["ไอศกรีม", 7.2]] },
+  { start: "กรุงเทพเป็นเมืองหลวงของ", words: [["ประเทศไทย", 92.1], ["ราชอาณาจักร", 0.8], ["สาธารณรัฐ", 0.6], ["ชาติ", 0.4], ["สหพันธรัฐ", 0.2]] },
+  { start: "แม่บอกให้รีบกลับ", words: [["ก่อนที่", 9.1], ["บ้าน", 5.7], ["เข้า", 2.1], ["แต่", 1.9], ["เพราะ", 1.7]] },
+  { start: "ฝนตกหนัก อย่าลืมพก", words: [["ร่ม", 27.6], ["พวงมาลัย", 24.9], ["เสื้อกันฝน", 7], ["พา", 4.2], ["ฝน", 3.8]] },
+  { start: "เก็บเงินไว้ซื้อ", words: [["ของเล่น", 13.9], ["บ้าน", 12.6], ["รถ", 8.5], ["ฝัน", 6.6], ["อะไร", 2.9]] },
+  { start: "การบ้านเสร็จแล้ว ขอไปเล่น", words: [["กับ", 7.2], ["น้ำ", 3.1], ["กัน", 2.4], ["เกม", 2.3], ["ฟุตบอล", 1.9]] },
+  { start: "เมื่อคืนนอนดึกเพราะ", words: [["งาน", 4.6], ["อ่านหนังสือ", 4], ["ทำงาน", 3.4], ["ต้อง", 3.1], ["ไปเที่ยว", 2.2]] },
+  { start: "โตขึ้นอยากเป็น", words: [["อะไร", 25], ["นักเขียน", 14.9], ["ครู", 7.4], ["หมอ", 7], ["ใคร", 6.1]] }
 ];
 /*NEXT-END*/
-const NEXT_SOURCE = "ตัวเลขเป็นภาพประกอบ";
+const NEXT_SOURCE = "ตัวเลขจริงจากโมเดล Qwen3.5-4B วัดเมื่อ 26 ธ.ค. 2569";
 
 /* G1: คนหรือ AI  (ai: true = AI เขียน) */
 const WHO = [
@@ -466,7 +479,7 @@ const ROUNDS = [
   { id: "q1", type: "quiz", name: "Quiz: AI 101", when: "ท้าย AI 101", color: "cyan", secs: 15, pts: 1, how: "ชูนิ้ว 1 ถึง 4 แทน A ถึง D", items: QUIZ.q1 },
   { id: "q2", type: "quiz", name: "Quiz: Prompt + Skill", when: "ก่อนพักเที่ยง", color: "violet", secs: 15, pts: 1, how: "ชูนิ้ว 1 ถึง 4 แทน A ถึง D", items: QUIZ.q2 },
   { id: "q3", type: "quiz", name: "Quiz: เช็กก่อนเชื่อ", when: "ก่อนพักบ่าย", color: "pink", secs: 15, pts: 1, how: "ชูนิ้ว 1 ถึง 4 แทน A ถึง D", items: QUIZ.q3 },
-  { id: "q4", type: "quiz", name: "Quiz: Vibe Coding", when: "หลัง Workshop 2", color: "lime", secs: 15, pts: 1, how: "ชูนิ้ว 1 ถึง 4 แทน A ถึง D", items: QUIZ.q4 },
+  { id: "q4", type: "quiz", name: "Quiz: Vibe Coding", when: "หลังทำแอป", color: "lime", secs: 15, pts: 1, how: "ชูนิ้ว 1 ถึง 4 แทน A ถึง D", items: QUIZ.q4 },
   { id: "final", type: "quiz", name: "รอบตัดสิน", when: "ปิดท้ายวัน", color: "gold", secs: 15, pts: 2, how: "ชูนิ้ว 1 ถึง 4 แทน A ถึง D", items: QUIZ.final }
 ];
 </script>
@@ -526,9 +539,9 @@ const PIC = {
   const main = $("#main"), dock = $("#dock"), modal = $("#modal"), sweepBox = $("#sweep"), tint = $(".tint"), live = $("#live");
   const COLORS = ["cyan", "violet", "pink", "gold", "lime", "red"], LETTERS = ["A", "B", "C", "D"], KEY = "bpk-games-v1";
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const fmt = s => esc(s).replace(/\*([^*]+)\*/g, '<b class="hl">$1</b>').replace(/\n/g, "<br>");
+  const fmt = s => esc(s).replace(/\*([^*]+)\*/g, '<b class="hl">$1</b>').replace(/\n/g, " <br>");
   /* ตัดบรรทัดตรงช่องว่างระหว่างวลีก่อน คำไทยจะได้ไม่ขาดกลางวลี */
-  const phr = s => String(s).split("\n").map(l => l.replace(/ ๆ/g, "\u00a0ๆ").split(/(\*[^*]+\*)/).map(p => { const hl = /^\*[^*]+\*$/.test(p); return p ? p.replace(/^\*|\*$/g, "").split(/( +)/).map(w => !w.trim() ? w : `<span class="ph${hl ? " hl" : ""}">${esc(w)}</span>`).join("") : ""; }).join("")).join("<br>");
+  const phr = s => { let on = false; return String(s).split("\n").map(l => l.replace(/ ๆ/g, "\u00a0ๆ").split(" ").map(w => `<span class="ph">${w.split("*").map((p, i) => { if (i) on = !on; return p && on ? `<b class="hl">${esc(p)}</b>` : esc(p); }).join("")}</span>`).join(" ")).join(" <br>"); };
   const plain = s => String(s).replace(/\*/g, "").replace(/\n/g, " ");
   const pct = v => (Math.round(v * 10) / 10) + "%";
 
@@ -630,7 +643,7 @@ const PIC = {
     },
     fact(x) {
       const c = x.real ? "lime" : "pink";
-      return `<div class="fact card ${c} enter"><div class="art">${PIC[x.pic]}</div><p class="title">${fmt(x.text)}</p><p class="stamp">${PIC[x.real ? "yes" : "no"]}${x.real ? "จริง" : "AI แต่ง"}</p></div>
+      return `<div class="fact card ${c} enter"><div class="art">${PIC[x.pic]}</div><p class="title">${phr(x.text)}</p><p class="stamp">${PIC[x.real ? "yes" : "no"]}${x.real ? "จริง" : "AI แต่ง"}</p></div>
         <div class="swap" style="min-height:25rem"><div class="before pickrow"><button class="pick lime enter" style="--i:1" data-pick="1">${PIC.yes}<span>จริง</span><small>ยกมือ</small></button><button class="pick pink enter" style="--i:2" data-pick="0">${PIC.robot}<span>AI แต่ง</span><small>กอดอก</small></button></div>
         <div class="after two ${c}"><div class="card"><p class="k">เพราะอะไร</p><p class="big">${phr(x.why)}</p>${srcLine(x)}</div><div class="card cyan"><p class="k">เช็กยังไง</p><p class="big">${phr(x.how)}</p></div></div></div>`;
     },
@@ -638,12 +651,12 @@ const PIC = {
       const L = { red: ["red", "แดง", "no"], amber: ["gold", "เหลือง", "bang"], green: ["lime", "เขียว", "yes"] }, c = L[x.light][0];
       const mark = { no: '<path d="M30 30L70 70M70 30L30 70" stroke="#0B1F4B" stroke-width="13" stroke-linecap="round"/>', bang: '<path d="M50 18V54" stroke="#0B1F4B" stroke-width="14" stroke-linecap="round"/><circle cx="50" cy="78" r="8.5" fill="#0B1F4B"/>', yes: '<path d="M24 53L43 71L77 31" fill="none" stroke="#0B1F4B" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>' };
       return `<div class="lightwrap"><div class="lamps enter">${["red", "amber", "green"].map((k, n) => `<button class="lamp ${L[k][0]} ${k === x.light ? "on" : ""}" style="--k:${n}" data-pick="${n}" aria-label="ไฟ${L[k][1]}"><svg viewBox="0 0 100 100" aria-hidden="true">${mark[L[k][2]]}</svg></button>`).join("")}</div>
-        <div class="scene"><div class="card sit ${c} enter" style="--i:1"><div class="art">${PIC[x.pic]}</div><p class="title">${fmt(x.text)}</p><p class="lname">ไฟ${L[x.light][1]}</p></div>
+        <div class="scene"><div class="card sit ${c} enter" style="--i:1"><div class="art">${PIC[x.pic]}</div><p class="title">${phr(x.text)}</p><p class="lname">ไฟ${L[x.light][1]}</p></div>
         <div class="swap" style="min-height:25rem"><div class="before say">${bot("think", "float")}<p class="bubble">แดง <b>ห้ามทำ</b><br>เหลือง <b>ใช้ได้ แต่ต้องทำบางอย่างก่อน</b><br>เขียว <b>ใช้ได้เลย</b></p></div>
         <div class="after two ${c}"><div class="card"><p class="k">เพราะอะไร</p><p class="big">${phr(x.why)}</p></div><div class="card cyan"><p class="k">ทำให้ปลอดภัยขึ้นได้อย่างไร</p><p class="big">${phr(x.safe)}</p></div></div></div></div></div>`;
     },
     quiz(x) {
-      return `<div class="qhead enter"><h2 class="title">${fmt(x.q)}</h2>${x.quote ? `<p class="paper">${esc(x.quote)}</p>` : ""}</div>
+      return `<div class="qhead enter"><h2 class="title">${phr(x.q)}</h2>${x.quote ? `<p class="paper">${esc(x.quote)}</p>` : ""}</div>
         <div class="opts">${x.options.map((o, k) => `<button class="opt enter ${["cyan", "violet", "gold", "lime"][k]} ${k === x.answer ? "ok" : ""}" style="--i:${k + 1}" data-pick="${k}"><span class="l">${LETTERS[k]}</span><span class="t">${phr(o)}</span><span class="mk">${PIC[k === x.answer ? "yes" : "no"]}</span></button>`).join("")}</div>
         <div class="swap low"><div class="before"><div class="say">${bot("think", "float")}<p class="bubble">คุยกันในทีม แล้ว<b>ชูนิ้วพร้อมกัน</b></p></div></div>
         <div class="after because">${bot("point")}<div class="card"><p class="k">เฉลย ${LETTERS[x.answer]}: ทำไม?</p><p class="big">${phr(x.why)}</p>${srcLine(x)}</div></div></div>`;
@@ -681,7 +694,7 @@ const PIC = {
     if (r.type === "fact") setTint(x.real ? "lime" : "pink");
     if (r.type === "who") setTint(x.ai ? "violet" : "gold");
     say(r.type === "quiz" ? `เฉลย ${LETTERS[x.answer]} ${plain(x.options[x.answer])}` : r.type === "who" ? x.by : r.type === "fact" ? (x.real ? "จริง" : "AI แต่ง") : r.type === "light" ? $(".lname").textContent : x.words.map(w => w[0]).join(" "));
-    const scr = $(".scr .after"); if (!quiet && matchMedia("(max-aspect-ratio: 1/1)").matches && scr) scr.scrollIntoView({ block: "center", behavior: "smooth" });
+    const scr = $(".scr .after"); if (!quiet && matchMedia("(max-aspect-ratio: 1/1), (max-height: 500px)").matches && scr) scr.scrollIntoView({ block: "center", behavior: "smooth" });
   }
   function openRound(k, i) {
     S.r = S.sel = k; const full = ROUNDS[k].items.every((_, n) => seen[k][n] === 2);
@@ -743,7 +756,7 @@ const PIC = {
   function drawDock() {
     const T = teams();
     const btn = (act, key, label, cls = "") => `<button class="cb ${cls}" data-act="${act}"><kbd>${key}</kbd><span class="lb">${label}</span></button>`;
-    dock.innerHTML = `<div class="teams${T.length > 4 ? " tight" : ""}">${T.map(t => `<div class="tm ${COLORS[t.k]}" data-team="${t.k}"><button class="plus" data-add="${t.k}" aria-label="ให้คะแนน ${esc(t.name)}"><span class="n">${t.k + 1}</span><span class="w">${esc(t.name)}</span><span class="v">${t.score}</span></button><button class="minus" data-sub="${t.k}" aria-label="ลดคะแนน ${esc(t.name)}"></button></div>`).join("")}</div>
+    dock.innerHTML = `<div class="teams n${T.length}${T.length > 4 ? " tight" : ""}">${T.map(t => `<div class="tm ${COLORS[t.k]}" data-team="${t.k}"><button class="plus" data-add="${t.k}" aria-label="ให้คะแนน ${esc(t.name)}"><span class="n">${t.k + 1}</span><span class="w">${esc(t.name)}</span><span class="v">${t.score}</span></button><button class="minus" data-sub="${t.k}" aria-label="ลดคะแนน ${esc(t.name)}"></button></div>`).join("")}</div>
       <div class="ctl">${btn("menu", "Esc", "เมนู")}${btn("prev", PIC.left, "ย้อน", "arrow")}${btn("step", "Space", esc(goLabel()), "go")}${btn("next", PIC.right, "ถัดไป", "arrow")}${btn("timer", "T", "จับเวลาใหม่", "only-round")}${btn("score", "S", "คะแนน")}${btn("mute", "M", store.muted ? "เสียงปิด" : "เสียงเปิด")}${btn("full", "F", "เต็มจอ")}
       <p class="keys">${S.view === "podium" ? "" : `กด 1 ถึง ${store.n} ให้คะแนน, กด Shift ด้วย คือลด`}</p></div>`;
     if (S.view === "round" && S.phase === 2) $('[data-act="timer"]', dock).disabled = true;
@@ -763,7 +776,7 @@ const PIC = {
   }
 
   /* ---------- คำสั่ง ---------- */
-  let lastStep = 0;
+  let lastStep = -1000;
   const act = {
     step() {
       const now = performance.now(); if (now - lastStep < 260) return; lastStep = now;   /* กันกดเบิ้ล */
@@ -796,8 +809,8 @@ const PIC = {
   };
 
   /* ---------- ตั้งชื่อทีม ---------- */
-  let armed = false, backTo = null;
-  function openTeams() { armed = false; backTo = document.activeElement; modal.classList.add("on"); drawTeams(); const f = $("input", modal); f.focus(); f.select(); }
+  let armed = false;
+  function openTeams() { armed = false; modal.classList.add("on"); drawTeams(); const f = $("input", modal); f.focus(); f.select(); }
   function closeTeams() { modal.classList.remove("on"); modal.innerHTML = ""; save(); if (S.view === "menu") menu(); else drawDock(); }
   function drawTeams() {
     modal.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-label="ตั้งชื่อทีม"><h2>วันนี้ใครแข่งบ้าง?</h2><div class="cnt"><span>จำนวนทีม</span>${[2, 3, 4, 5, 6].map(n => `<button data-n="${n}" aria-pressed="${n === store.n}">${n}</button>`).join("")}</div>
@@ -863,9 +876,15 @@ const PIC = {
   const bad = check(); if (bad.length) console.warn("ข้อมูลเกมมีจุดต้องแก้", bad);
 
   /* เปิดรอบตรง ๆ ได้ เช่น index.html#g1 หรือ #q3-2 */
-  const m = /^#([a-z0-9]+)(?:-(\d+))?$/.exec(location.hash), at = m ? ROUNDS.findIndex(r => r.id === m[1]) : -1;
+  function fromHash() {
+    const m = /^#([a-z0-9]+)(?:-(\d+))?$/.exec(location.hash), at = m ? ROUNDS.findIndex(r => r.id === m[1]) : -1;
+    if (at < 0) return false;
+    S.r = S.sel = at; S.i = Math.min(ROUNDS[at].items.length, Math.max(1, +(m[2] || 1))) - 1; showItem();
+    return true;
+  }
   S.sel = firstOpen();
-  if (at >= 0) { S.r = S.sel = at; S.i = Math.min(ROUNDS[at].items.length, Math.max(1, +(m[2] || 1))) - 1; showItem(); } else menu();
+  if (!fromHash()) menu();
+  addEventListener("hashchange", fromHash);
 })();
 </script>
 </body>
